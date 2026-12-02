@@ -1,7 +1,12 @@
 import Modal from '../ui/Modal'
 import TransactionForm from './TransactionForm'
 
-function TransactionModal({ transaction, onClose, onSubmit }) {
+function TransactionModal({
+  transaction,
+  defaultType = 'expense',
+  onClose,
+  onSubmit,
+}) {
   return (
     <Modal
       title={transaction ? 'Editar transação' : 'Nova transação'}
@@ -10,6 +15,7 @@ function TransactionModal({ transaction, onClose, onSubmit }) {
     >
       <TransactionForm
         transaction={transaction}
+        defaultType={defaultType}
         onSubmit={onSubmit}
         onCancel={onClose}
       />

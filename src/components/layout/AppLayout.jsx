@@ -84,6 +84,7 @@ function AppLayout() {
           {activePage === 'overview' && (
             <Dashboard
               transactions={transactions}
+              onAddTransaction={handleAddTransaction}
               onUpdateTransaction={handleUpdateTransaction}
             />
           )}

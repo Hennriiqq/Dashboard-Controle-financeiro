@@ -8,7 +8,12 @@ const inputClass =
 const errorClass =
   'border-negative/60 focus:border-negative focus:ring-negative/20'
 
-function TransactionForm({ transaction, onSubmit, onCancel }) {
+function TransactionForm({
+  transaction,
+  defaultType = 'expense',
+  onSubmit,
+  onCancel,
+}) {
   const formId = useId()
   const [description, setDescription] = useState(
     transaction?.description ?? '',
@@ -16,7 +21,7 @@ function TransactionForm({ transaction, onSubmit, onCancel }) {
   const [amount, setAmount] = useState(
     transaction ? String(transaction.amount) : '',
   )
-  const [type, setType] = useState(transaction?.type ?? 'expense')
+  const [type, setType] = useState(transaction?.type ?? defaultType)
   const [category, setCategory] = useState(
     transaction?.category ?? 'Alimentação',
   )

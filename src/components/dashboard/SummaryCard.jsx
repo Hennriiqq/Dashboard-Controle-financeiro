@@ -27,7 +27,7 @@ function SummaryCard({
           <Icon size={20} />
         </span>
       </div>
-      <div className="mt-4 flex items-center justify-between gap-2">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
         <p className="text-xs text-muted">{description}</p>
         {action}
       </div>

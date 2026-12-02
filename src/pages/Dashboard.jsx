@@ -1,8 +1,15 @@
 import { lazy, Suspense, useState } from 'react'
-import { ArrowDownRight, ArrowUpRight, Pencil, Wallet } from 'lucide-react'
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  Pencil,
+  Plus,
+  Wallet,
+} from 'lucide-react'
 import ChartCard from '../components/dashboard/ChartCard'
 import ManageTransactionsModal from '../components/dashboard/ManageTransactionsModal'
 import SummaryCard from '../components/dashboard/SummaryCard'
+import TransactionModal from '../components/transactions/TransactionModal'
 import { currentMonth } from '../data/transactions'
 import { user } from '../data/user'
 import {
@@ -32,7 +39,7 @@ function ChartSkeleton() {
   )
 }
 
-function EditAction({ label, tone, onClick }) {
+function CardAction({ label, text, tone, onClick, icon: Icon }) {
   return (
     <button
       type="button"
@@ -42,14 +49,15 @@ function EditAction({ label, tone, onClick }) {
         tone === 'income' ? 'text-positive' : 'text-negative'
       }`}
     >
-      <Pencil size={12} />
-      Editar
+      <Icon size={12} />
+      {text}
     </button>
   )
 }
 
-function Dashboard({ transactions, onUpdateTransaction }) {
+function Dashboard({ transactions, onAddTransaction, onUpdateTransaction }) {
   const [managingType, setManagingType] = useState(null)
+  const [addingType, setAddingType] = useState(null)
 
   const monthlyTransactions = filterTransactionsByMonth(
     transactions,
@@ -96,11 +104,22 @@ function Dashboard({ transactions, onUpdateTransaction }) {
             icon={ArrowUpRight}
             tone="brand"
             action={
-              <EditAction
-                label="Editar receitas"
-                tone="income"
-                onClick={() => setManagingType('income')}
-              />
+              <div className="flex items-center gap-3">
+                <CardAction
+                  label="Adicionar receita"
+                  text="Adicionar"
+                  tone="income"
+                  icon={Plus}
+                  onClick={() => setAddingType('income')}
+                />
+                <CardAction
+                  label="Editar receitas"
+                  text="Editar"
+                  tone="income"
+                  icon={Pencil}
+                  onClick={() => setManagingType('income')}
+                />
+              </div>
             }
           />
           <SummaryCard
@@ -110,11 +129,22 @@ function Dashboard({ transactions, onUpdateTransaction }) {
             icon={ArrowDownRight}
             tone="danger"
             action={
-              <EditAction
-                label="Editar despesas"
-                tone="expense"
-                onClick={() => setManagingType('expense')}
-              />
+              <div className="flex items-center gap-3">
+                <CardAction
+                  label="Adicionar despesa"
+                  text="Adicionar"
+                  tone="expense"
+                  icon={Plus}
+                  onClick={() => setAddingType('expense')}
+                />
+                <CardAction
+                  label="Editar despesas"
+                  text="Editar"
+                  tone="expense"
+                  icon={Pencil}
+                  onClick={() => setManagingType('expense')}
+                />
+              </div>
             }
           />
         </div>
@@ -156,6 +186,18 @@ function Dashboard({ transactions, onUpdateTransaction }) {
           }
           onUpdate={onUpdateTransaction}
           onClose={() => setManagingType(null)}
+        />
+      )}
+
+      {addingType && (
+        <TransactionModal
+          transaction={null}
+          defaultType={addingType}
+          onClose={() => setAddingType(null)}
+          onSubmit={(data) => {
+            onAddTransaction(data)
+            setAddingType(null)
+          }}
         />
       )}
     </section>
