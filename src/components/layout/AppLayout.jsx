@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { navItems } from '../../data/navigation'
-import { sampleTransactions } from '../../data/transactions'
+import { useTransactions } from '../../hooks/useTransactions'
 import ComingSoon from '../../pages/ComingSoon'
 import Dashboard from '../../pages/Dashboard'
 import Transactions from '../../pages/Transactions'
@@ -10,7 +10,7 @@ import Sidebar from './Sidebar'
 function AppLayout() {
   const [activePage, setActivePage] = useState('overview')
   const [sidebarOpen, setSidebarOpen] = useState(false)
-  const [transactions, setTransactions] = useState(sampleTransactions)
+  const [transactions, setTransactions] = useTransactions()
 
   useEffect(() => {
     if (!sidebarOpen) return
