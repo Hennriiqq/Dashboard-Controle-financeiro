@@ -1,16 +1,31 @@
-# React + Vite
+# Dashboard de Controle Financeiro
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Dashboard para acompanhar receitas, despesas e saldo de forma simples.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- [React 19](https://react.dev/)
+- [Vite](https://vite.dev/)
+- [Tailwind CSS 4](https://tailwindcss.com/)
+- [Oxlint](https://oxc.rs/docs/guide/usage/linter)
 
-## React Compiler
+## Scripts
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install      # instala as dependências
+npm run dev      # inicia o servidor de desenvolvimento
+npm run build    # gera o build de produção
+npm run preview  # pré-visualiza o build
+npm run lint     # roda o linter
+```
 
-## Expanding the Oxlint configuration
+## Estrutura
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```
+src/
+  components/  # componentes reutilizáveis
+  pages/       # páginas da aplicação
+  hooks/       # hooks customizados
+  data/        # dados e constantes
+  utils/       # funções auxiliares
+```
