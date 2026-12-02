@@ -1,17 +1,20 @@
-import {
-  ArrowDownRight,
-  ArrowUpRight,
-  ChartPie,
-  Wallet,
-} from 'lucide-react'
+import { ArrowDownRight, ArrowUpRight, Wallet } from 'lucide-react'
+import ChartCard from '../components/dashboard/ChartCard'
+import ExpensesByCategoryChart from '../components/dashboard/ExpensesByCategoryChart'
+import IncomeExpenseChart from '../components/dashboard/IncomeExpenseChart'
 import SummaryCard from '../components/dashboard/SummaryCard'
 import { currentMonth } from '../data/transactions'
 import { user } from '../data/user'
 import {
   filterTransactionsByMonth,
   formatCurrency,
+  getExpensesByCategory,
+  getLastMonthKeys,
+  getMonthlyTotals,
   summarizeTransactions,
 } from '../utils/finance'
+
+const months = getLastMonthKeys(6)
 
 function Dashboard({ transactions }) {
   const monthlyTransactions = filterTransactionsByMonth(
@@ -19,6 +22,8 @@ function Dashboard({ transactions }) {
     currentMonth,
   )
   const summary = summarizeTransactions(monthlyTransactions)
+  const monthlyData = getMonthlyTotals(transactions, months)
+  const categoryData = getExpensesByCategory(monthlyTransactions)
 
   return (
     <section className="mx-auto w-full max-w-6xl space-y-6">
@@ -60,17 +65,26 @@ function Dashboard({ transactions }) {
         </div>
       </div>
 
-      <div className="flex min-h-64 flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
-        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-500">
-          <ChartPie size={22} />
-        </span>
-        <h3 className="mt-4 text-base font-semibold text-slate-900">
-          Mais detalhes em breve
-        </h3>
-        <p className="mt-1 max-w-sm text-sm text-slate-500">
-          Os gráficos de evolução e de gastos por categoria serão adicionados
-          nas próximas etapas.
-        </p>
+      <div>
+        <h3 className="mb-3 text-sm font-semibold text-slate-900">Análises</h3>
+        <div className="grid gap-4 xl:grid-cols-2">
+          <ChartCard
+            title="Evolução mensal"
+            description="Receitas e despesas nos últimos 6 meses"
+          >
+            <IncomeExpenseChart data={monthlyData} />
+          </ChartCard>
+
+          <ChartCard
+            title="Gastos por categoria"
+            description="Distribuição das despesas do mês atual"
+          >
+            <ExpensesByCategoryChart
+              data={categoryData}
+              total={summary.expenses}
+            />
+          </ChartCard>
+        </div>
       </div>
     </section>
   )
