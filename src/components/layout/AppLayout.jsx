@@ -1,13 +1,16 @@
 import { useEffect, useState } from 'react'
 import { navItems } from '../../data/navigation'
+import { sampleTransactions } from '../../data/transactions'
 import ComingSoon from '../../pages/ComingSoon'
 import Dashboard from '../../pages/Dashboard'
+import Transactions from '../../pages/Transactions'
 import Header from './Header'
 import Sidebar from './Sidebar'
 
 function AppLayout() {
   const [activePage, setActivePage] = useState('overview')
   const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [transactions, setTransactions] = useState(sampleTransactions)
 
   useEffect(() => {
     if (!sidebarOpen) return
@@ -28,6 +31,25 @@ function AppLayout() {
     setSidebarOpen(false)
   }
 
+  const handleAddTransaction = (data) => {
+    const newTransaction = { ...data, id: crypto.randomUUID() }
+    setTransactions((current) => [newTransaction, ...current])
+  }
+
+  const handleUpdateTransaction = (id, data) => {
+    setTransactions((current) =>
+      current.map((transaction) =>
+        transaction.id === id ? { ...transaction, ...data } : transaction,
+      ),
+    )
+  }
+
+  const handleDeleteTransaction = (id) => {
+    setTransactions((current) =>
+      current.filter((transaction) => transaction.id !== id),
+    )
+  }
+
   return (
     <div className="flex min-h-screen bg-slate-50">
       <Sidebar
@@ -44,9 +66,20 @@ function AppLayout() {
         />
 
         <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8">
-          {activePage === 'overview' ? (
-            <Dashboard />
-          ) : (
+          {activePage === 'overview' && (
+            <Dashboard transactions={transactions} />
+          )}
+
+          {activePage === 'transactions' && (
+            <Transactions
+              transactions={transactions}
+              onAdd={handleAddTransaction}
+              onUpdate={handleUpdateTransaction}
+              onDelete={handleDeleteTransaction}
+            />
+          )}
+
+          {activePage !== 'overview' && activePage !== 'transactions' && (
             <ComingSoon title={currentPage.label} />
           )}
         </main>

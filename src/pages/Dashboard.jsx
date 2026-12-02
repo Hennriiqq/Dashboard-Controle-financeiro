@@ -5,7 +5,7 @@ import {
   Wallet,
 } from 'lucide-react'
 import SummaryCard from '../components/dashboard/SummaryCard'
-import { currentMonth, sampleTransactions } from '../data/transactions'
+import { currentMonth } from '../data/transactions'
 import { user } from '../data/user'
 import {
   filterTransactionsByMonth,
@@ -13,13 +13,13 @@ import {
   summarizeTransactions,
 } from '../utils/finance'
 
-const monthlyTransactions = filterTransactionsByMonth(
-  sampleTransactions,
-  currentMonth,
-)
-const summary = summarizeTransactions(monthlyTransactions)
+function Dashboard({ transactions }) {
+  const monthlyTransactions = filterTransactionsByMonth(
+    transactions,
+    currentMonth,
+  )
+  const summary = summarizeTransactions(monthlyTransactions)
 
-function Dashboard() {
   return (
     <section className="mx-auto w-full max-w-6xl space-y-6">
       <div>
@@ -68,8 +68,8 @@ function Dashboard() {
           Mais detalhes em breve
         </h3>
         <p className="mt-1 max-w-sm text-sm text-slate-500">
-          Os gráficos e a lista de transações serão adicionados nas próximas
-          etapas.
+          Os gráficos de evolução e de gastos por categoria serão adicionados
+          nas próximas etapas.
         </p>
       </div>
     </section>
