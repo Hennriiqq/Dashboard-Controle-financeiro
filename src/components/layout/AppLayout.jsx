@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { navItems } from '../../data/navigation'
+import { useTheme } from '../../hooks/useTheme'
 import { useTransactions } from '../../hooks/useTransactions'
 import ComingSoon from '../../pages/ComingSoon'
 import Dashboard from '../../pages/Dashboard'
@@ -11,6 +12,7 @@ function AppLayout() {
   const [activePage, setActivePage] = useState('overview')
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [transactions, setTransactions] = useTransactions()
+  const { theme, toggleTheme } = useTheme()
 
   useEffect(() => {
     if (!sidebarOpen) return
@@ -51,7 +53,7 @@ function AppLayout() {
   }
 
   return (
-    <div className="flex min-h-screen bg-slate-50">
+    <div className="flex min-h-screen bg-background">
       <Sidebar
         activePage={activePage}
         open={sidebarOpen}
@@ -63,6 +65,8 @@ function AppLayout() {
         <Header
           title={currentPage.label}
           onOpenSidebar={() => setSidebarOpen(true)}
+          theme={theme}
+          onToggleTheme={toggleTheme}
         />
 
         <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8">

@@ -5,9 +5,9 @@ import Modal from '../ui/Modal'
 
 const today = getTodayKey()
 const inputClass =
-  'mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20'
+  'mt-1 w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-sm text-foreground shadow-sm outline-none transition placeholder:text-muted focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20'
 const errorClass =
-  'border-rose-400 focus:border-rose-500 focus:ring-rose-500/20'
+  'border-negative/60 focus:border-negative focus:ring-negative/20'
 
 function TransactionModal({ transaction, onClose, onSubmit }) {
   const formId = useId()
@@ -64,16 +64,16 @@ function TransactionModal({ transaction, onClose, onSubmit }) {
     >
       <form onSubmit={handleSubmit} className="space-y-4" noValidate>
         <div>
-          <span className="text-sm font-medium text-slate-700">Tipo</span>
-          <div className="mt-1 grid grid-cols-2 gap-2 rounded-xl bg-slate-100 p-1">
+          <span className="text-sm font-medium text-foreground">Tipo</span>
+          <div className="mt-1 grid grid-cols-2 gap-2 rounded-xl bg-surface-muted p-1">
             <button
               type="button"
               onClick={() => setType('income')}
               aria-pressed={type === 'income'}
               className={`rounded-lg px-3 py-2 text-sm font-semibold transition ${
                 type === 'income'
-                  ? 'bg-white text-brand-700 shadow-sm'
-                  : 'text-slate-500 hover:text-slate-700'
+                  ? 'bg-surface text-positive shadow-sm'
+                  : 'text-muted hover:text-foreground'
               }`}
             >
               Receita
@@ -84,8 +84,8 @@ function TransactionModal({ transaction, onClose, onSubmit }) {
               aria-pressed={type === 'expense'}
               className={`rounded-lg px-3 py-2 text-sm font-semibold transition ${
                 type === 'expense'
-                  ? 'bg-white text-rose-600 shadow-sm'
-                  : 'text-slate-500 hover:text-slate-700'
+                  ? 'bg-surface text-negative shadow-sm'
+                  : 'text-muted hover:text-foreground'
               }`}
             >
               Despesa
@@ -96,7 +96,7 @@ function TransactionModal({ transaction, onClose, onSubmit }) {
         <div>
           <label
             htmlFor={`${formId}-description`}
-            className="text-sm font-medium text-slate-700"
+            className="text-sm font-medium text-foreground"
           >
             Descrição
           </label>
@@ -111,7 +111,7 @@ function TransactionModal({ transaction, onClose, onSubmit }) {
             className={`${inputClass} ${errors.description ? errorClass : ''}`}
           />
           {errors.description && (
-            <p className="mt-1 text-xs text-rose-600">{errors.description}</p>
+            <p className="mt-1 text-xs text-negative">{errors.description}</p>
           )}
         </div>
 
@@ -119,7 +119,7 @@ function TransactionModal({ transaction, onClose, onSubmit }) {
           <div>
             <label
               htmlFor={`${formId}-amount`}
-              className="text-sm font-medium text-slate-700"
+              className="text-sm font-medium text-foreground"
             >
               Valor (R$)
             </label>
@@ -136,14 +136,14 @@ function TransactionModal({ transaction, onClose, onSubmit }) {
               className={`${inputClass} ${errors.amount ? errorClass : ''}`}
             />
             {errors.amount && (
-              <p className="mt-1 text-xs text-rose-600">{errors.amount}</p>
+              <p className="mt-1 text-xs text-negative">{errors.amount}</p>
             )}
           </div>
 
           <div>
             <label
               htmlFor={`${formId}-category`}
-              className="text-sm font-medium text-slate-700"
+              className="text-sm font-medium text-foreground"
             >
               Categoria
             </label>
@@ -165,7 +165,7 @@ function TransactionModal({ transaction, onClose, onSubmit }) {
         <div>
           <label
             htmlFor={`${formId}-date`}
-            className="text-sm font-medium text-slate-700"
+            className="text-sm font-medium text-foreground"
           >
             Data
           </label>
@@ -178,7 +178,7 @@ function TransactionModal({ transaction, onClose, onSubmit }) {
             className={`${inputClass} ${errors.date ? errorClass : ''}`}
           />
           {errors.date && (
-            <p className="mt-1 text-xs text-rose-600">{errors.date}</p>
+            <p className="mt-1 text-xs text-negative">{errors.date}</p>
           )}
         </div>
 
@@ -186,7 +186,7 @@ function TransactionModal({ transaction, onClose, onSubmit }) {
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+            className="rounded-xl border border-border bg-surface px-4 py-2.5 text-sm font-semibold text-foreground transition hover:bg-surface-muted"
           >
             Cancelar
           </button>

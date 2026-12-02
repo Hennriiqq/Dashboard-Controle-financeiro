@@ -28,16 +28,16 @@ function Dashboard({ transactions }) {
   return (
     <section className="mx-auto w-full max-w-6xl space-y-6">
       <div>
-        <h2 className="text-2xl font-semibold tracking-tight text-slate-900">
+        <h2 className="text-2xl font-semibold tracking-tight text-foreground">
           Bem-vindo de volta, {user.shortName}
         </h2>
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-muted">
           Aqui está uma visão geral da sua vida financeira.
         </p>
       </div>
 
       <div>
-        <h3 className="mb-3 text-sm font-semibold text-slate-900">
+        <h3 className="mb-3 text-sm font-semibold text-foreground">
           Resumo do mês
         </h3>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -66,7 +66,7 @@ function Dashboard({ transactions }) {
       </div>
 
       <div>
-        <h3 className="mb-3 text-sm font-semibold text-slate-900">Análises</h3>
+        <h3 className="mb-3 text-sm font-semibold text-foreground">Análises</h3>
         <div className="grid gap-4 xl:grid-cols-2">
           <ChartCard
             title="Evolução mensal"

@@ -16,7 +16,7 @@ import { formatDate } from '../utils/date'
 import { formatCurrency } from '../utils/finance'
 
 const fieldClass =
-  'mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20'
+  'mt-1 w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-sm text-foreground shadow-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20'
 
 const initialFilters = {
   search: '',
@@ -110,10 +110,10 @@ function Transactions({ transactions, onAdd, onUpdate, onDelete }) {
     <section className="mx-auto w-full max-w-6xl space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-2xl font-semibold tracking-tight text-slate-900">
+          <h2 className="text-2xl font-semibold tracking-tight text-foreground">
             Transações
           </h2>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-muted">
             Gerencie suas receitas e despesas.
           </p>
         </div>
@@ -128,19 +128,19 @@ function Transactions({ transactions, onAdd, onUpdate, onDelete }) {
       </div>
 
       {transactions.length > 0 && (
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+        <div className="rounded-2xl border border-border bg-surface p-4 shadow-sm">
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <div>
               <label
                 htmlFor="filter-search"
-                className="text-xs font-medium text-slate-600"
+                className="text-xs font-medium text-muted-foreground"
               >
                 Buscar
               </label>
               <div className="relative mt-1">
                 <Search
                   size={16}
-                  className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-slate-400"
+                  className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted"
                 />
                 <input
                   id="filter-search"
@@ -150,7 +150,7 @@ function Transactions({ transactions, onAdd, onUpdate, onDelete }) {
                     updateFilter('search', event.target.value)
                   }
                   placeholder="Descrição..."
-                  className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pr-3 pl-9 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
+                  className="w-full rounded-xl border border-border bg-surface py-2.5 pr-3 pl-9 text-sm text-foreground shadow-sm outline-none transition placeholder:text-muted focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
                 />
               </div>
             </div>
@@ -158,7 +158,7 @@ function Transactions({ transactions, onAdd, onUpdate, onDelete }) {
             <div>
               <label
                 htmlFor="filter-type"
-                className="text-xs font-medium text-slate-600"
+                className="text-xs font-medium text-muted-foreground"
               >
                 Tipo
               </label>
@@ -177,7 +177,7 @@ function Transactions({ transactions, onAdd, onUpdate, onDelete }) {
             <div>
               <label
                 htmlFor="filter-category"
-                className="text-xs font-medium text-slate-600"
+                className="text-xs font-medium text-muted-foreground"
               >
                 Categoria
               </label>
@@ -201,7 +201,7 @@ function Transactions({ transactions, onAdd, onUpdate, onDelete }) {
             <div>
               <label
                 htmlFor="filter-month"
-                className="text-xs font-medium text-slate-600"
+                className="text-xs font-medium text-muted-foreground"
               >
                 Mês
               </label>
@@ -215,15 +215,15 @@ function Transactions({ transactions, onAdd, onUpdate, onDelete }) {
             </div>
           </div>
 
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
-            <p className="text-xs text-slate-500">
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
+            <p className="text-xs text-muted">
               {filteredTransactions.length} de {transactions.length} transações
             </p>
             {hasActiveFilters && (
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+                className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-medium text-muted-foreground transition hover:bg-surface-muted hover:text-foreground"
               >
                 <RotateCcw size={14} />
                 Limpar filtros
@@ -233,16 +233,16 @@ function Transactions({ transactions, onAdd, onUpdate, onDelete }) {
         </div>
       )}
 
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-sm">
         {transactions.length === 0 && (
           <div className="flex flex-col items-center justify-center px-6 py-16 text-center">
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-500">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-surface-muted text-muted">
               <ReceiptText size={22} />
             </span>
-            <h3 className="mt-4 text-base font-semibold text-slate-900">
+            <h3 className="mt-4 text-base font-semibold text-foreground">
               Nenhuma transação registrada
             </h3>
-            <p className="mt-1 max-w-sm text-sm text-slate-500">
+            <p className="mt-1 max-w-sm text-sm text-muted">
               Adicione sua primeira receita ou despesa para começar.
             </p>
             <button
@@ -258,19 +258,19 @@ function Transactions({ transactions, onAdd, onUpdate, onDelete }) {
 
         {transactions.length > 0 && sortedTransactions.length === 0 && (
           <div className="flex flex-col items-center justify-center px-6 py-16 text-center">
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-500">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-surface-muted text-muted">
               <Search size={22} />
             </span>
-            <h3 className="mt-4 text-base font-semibold text-slate-900">
+            <h3 className="mt-4 text-base font-semibold text-foreground">
               Nenhuma transação encontrada
             </h3>
-            <p className="mt-1 max-w-sm text-sm text-slate-500">
+            <p className="mt-1 max-w-sm text-sm text-muted">
               Ajuste os filtros ou limpe tudo para ver todas as transações.
             </p>
             <button
               type="button"
               onClick={resetFilters}
-              className="mt-5 inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+              className="mt-5 inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-4 py-2.5 text-sm font-semibold text-foreground transition hover:bg-surface-muted"
             >
               <RotateCcw size={16} />
               Limpar filtros
@@ -280,8 +280,8 @@ function Transactions({ transactions, onAdd, onUpdate, onDelete }) {
 
         {sortedTransactions.length > 0 && (
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-slate-200 text-sm">
-              <thead className="bg-slate-50 text-left text-xs font-semibold tracking-wide text-slate-500 uppercase">
+            <table className="min-w-full divide-y divide-border text-sm">
+              <thead className="bg-surface-muted text-left text-xs font-semibold tracking-wide text-muted uppercase">
                 <tr>
                   <th scope="col" className="px-5 py-3">
                     Descrição
@@ -300,22 +300,22 @@ function Transactions({ transactions, onAdd, onUpdate, onDelete }) {
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-border">
                 {sortedTransactions.map((transaction) => {
                   const isIncome = transaction.type === 'income'
 
                   return (
                     <tr
                       key={transaction.id}
-                      className="transition hover:bg-slate-50/70"
+                      className="transition hover:bg-surface-muted/70"
                     >
                       <td className="px-5 py-4">
                         <div className="flex items-center gap-3">
                           <span
                             className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
                               isIncome
-                                ? 'bg-brand-50 text-brand-600'
-                                : 'bg-rose-50 text-rose-600'
+                                ? 'bg-positive-surface text-positive'
+                                : 'bg-negative-surface text-negative'
                             }`}
                           >
                             {isIncome ? (
@@ -325,10 +325,10 @@ function Transactions({ transactions, onAdd, onUpdate, onDelete }) {
                             )}
                           </span>
                           <div className="min-w-0">
-                            <p className="font-medium text-slate-900">
+                            <p className="font-medium text-foreground">
                               {transaction.description}
                             </p>
-                            <p className="mt-0.5 text-xs text-slate-500 sm:hidden">
+                            <p className="mt-0.5 text-xs text-muted sm:hidden">
                               {transaction.category} ·{' '}
                               {formatDate(transaction.date)}
                             </p>
@@ -336,16 +336,16 @@ function Transactions({ transactions, onAdd, onUpdate, onDelete }) {
                         </div>
                       </td>
                       <td className="hidden px-5 py-4 sm:table-cell">
-                        <span className="inline-flex rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
+                        <span className="inline-flex rounded-full bg-surface-muted px-2.5 py-1 text-xs font-medium text-muted-foreground">
                           {transaction.category}
                         </span>
                       </td>
-                      <td className="hidden px-5 py-4 whitespace-nowrap text-slate-600 sm:table-cell">
+                      <td className="hidden px-5 py-4 whitespace-nowrap text-muted-foreground sm:table-cell">
                         {formatDate(transaction.date)}
                       </td>
                       <td
                         className={`px-5 py-4 text-right font-semibold whitespace-nowrap ${
-                          isIncome ? 'text-brand-600' : 'text-rose-600'
+                          isIncome ? 'text-positive' : 'text-negative'
                         }`}
                       >
                         {isIncome ? '+' : '-'}{' '}
@@ -356,7 +356,7 @@ function Transactions({ transactions, onAdd, onUpdate, onDelete }) {
                           <button
                             type="button"
                             onClick={() => openEditTransaction(transaction)}
-                            className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+                            className="rounded-lg p-2 text-muted transition hover:bg-surface-muted hover:text-foreground"
                             aria-label={`Editar ${transaction.description}`}
                           >
                             <Pencil size={16} />
@@ -364,7 +364,7 @@ function Transactions({ transactions, onAdd, onUpdate, onDelete }) {
                           <button
                             type="button"
                             onClick={() => handleDelete(transaction)}
-                            className="rounded-lg p-2 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600"
+                            className="rounded-lg p-2 text-muted transition hover:bg-negative-surface hover:text-negative"
                             aria-label={`Excluir ${transaction.description}`}
                           >
                             <Trash2 size={16} />

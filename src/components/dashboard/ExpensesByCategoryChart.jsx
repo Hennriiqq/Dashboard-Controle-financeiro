@@ -26,9 +26,9 @@ function CategoryTooltip({ active, payload }) {
   const item = payload[0]
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white px-3 py-2 shadow-lg">
-      <p className="text-xs font-medium text-slate-500">{item.name}</p>
-      <p className="text-sm font-semibold text-slate-900">
+    <div className="rounded-xl border border-border bg-surface px-3 py-2 shadow-lg">
+      <p className="text-xs font-medium text-muted">{item.name}</p>
+      <p className="text-sm font-semibold text-foreground">
         {formatCurrency(item.value)}
       </p>
     </div>
@@ -38,7 +38,7 @@ function CategoryTooltip({ active, payload }) {
 function ExpensesByCategoryChart({ data, total }) {
   if (data.length === 0) {
     return (
-      <div className="flex h-52 items-center justify-center text-sm text-slate-500">
+      <div className="flex h-52 items-center justify-center text-sm text-muted">
         Nenhuma despesa registrada neste mês.
       </div>
     )
@@ -70,10 +70,10 @@ function ExpensesByCategoryChart({ data, total }) {
         </ResponsiveContainer>
 
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-          <p className="text-[10px] font-medium tracking-wide text-slate-500 uppercase">
+          <p className="text-[10px] font-medium tracking-wide text-muted uppercase">
             Total
           </p>
-          <p className="text-sm font-semibold text-slate-900">
+          <p className="text-sm font-semibold text-foreground">
             {formatCurrency(total)}
           </p>
         </div>
@@ -88,14 +88,14 @@ function ExpensesByCategoryChart({ data, total }) {
               key={entry.category}
               className="flex items-center justify-between gap-3 text-sm"
             >
-              <span className="flex min-w-0 items-center gap-2 text-slate-600">
+              <span className="flex min-w-0 items-center gap-2 text-muted-foreground">
                 <span
                   className="h-2.5 w-2.5 shrink-0 rounded-full"
                   style={{ backgroundColor: colors[index % colors.length] }}
                 />
                 <span className="truncate">{entry.category}</span>
               </span>
-              <span className="shrink-0 text-xs font-medium text-slate-500">
+              <span className="shrink-0 text-xs font-medium text-muted">
                 {percentage.toFixed(0)}%
               </span>
             </li>

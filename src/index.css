@@ -1,5 +1,39 @@
 @import 'tailwindcss';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+
+  --background: #f8fafc;
+  --surface: #ffffff;
+  --surface-muted: #f1f5f9;
+  --border: #e2e8f0;
+  --foreground: #0f172a;
+  --muted: #64748b;
+  --muted-foreground: #475569;
+  --positive: #059669;
+  --positive-surface: #ecfdf5;
+  --negative: #e11d48;
+  --negative-surface: #fff1f2;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: #020617;
+  --surface: #0f172a;
+  --surface-muted: #1e293b;
+  --border: #334155;
+  --foreground: #f1f5f9;
+  --muted: #94a3b8;
+  --muted-foreground: #cbd5e1;
+  --positive: #34d399;
+  --positive-surface: rgba(52, 211, 153, 0.12);
+  --negative: #fb7185;
+  --negative-surface: rgba(251, 113, 133, 0.12);
+}
+
 @theme {
   --font-sans: ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
 
@@ -16,16 +50,29 @@
   --color-brand-950: #022c22;
 }
 
-html {
-  color-scheme: light;
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-positive: var(--positive);
+  --color-positive-surface: var(--positive-surface);
+  --color-negative: var(--negative);
+  --color-negative-surface: var(--negative-surface);
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: var(--color-slate-50);
-  color: var(--color-slate-900);
+  background-color: var(--background);
+  color: var(--foreground);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
 }
