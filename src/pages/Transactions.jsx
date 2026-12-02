@@ -10,6 +10,7 @@ import {
   Trash2,
 } from 'lucide-react'
 import TransactionModal from '../components/transactions/TransactionModal'
+import ConfirmDialog from '../components/ui/ConfirmDialog'
 import { categories } from '../data/categories'
 import { currentMonth } from '../data/transactions'
 import { formatDate } from '../utils/date'
@@ -28,6 +29,7 @@ const initialFilters = {
 function Transactions({ transactions, onAdd, onUpdate, onDelete }) {
   const [modalOpen, setModalOpen] = useState(false)
   const [editingTransaction, setEditingTransaction] = useState(null)
+  const [deletingTransaction, setDeletingTransaction] = useState(null)
   const [filters, setFilters] = useState(initialFilters)
 
   const updateFilter = (key, value) => {
@@ -99,11 +101,12 @@ function Transactions({ transactions, onAdd, onUpdate, onDelete }) {
   }
 
   const handleDelete = (transaction) => {
-    const confirmed = window.confirm(
-      `Excluir a transação "${transaction.description}"?`,
-    )
+    setDeletingTransaction(transaction)
+  }
 
-    if (confirmed) onDelete(transaction.id)
+  const confirmDelete = () => {
+    if (deletingTransaction) onDelete(deletingTransaction.id)
+    setDeletingTransaction(null)
   }
 
   return (
@@ -385,6 +388,16 @@ function Transactions({ transactions, onAdd, onUpdate, onDelete }) {
           transaction={editingTransaction}
           onClose={closeModal}
           onSubmit={handleSubmit}
+        />
+      )}
+
+      {deletingTransaction && (
+        <ConfirmDialog
+          title="Excluir transação?"
+          description={`A transação "${deletingTransaction.description}" será removida permanentemente.`}
+          confirmLabel="Excluir"
+          onConfirm={confirmDelete}
+          onClose={() => setDeletingTransaction(null)}
         />
       )}
     </section>

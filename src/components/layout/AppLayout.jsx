@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
 import { navItems } from '../../data/navigation'
+import { sampleTransactions } from '../../data/transactions'
 import { useTheme } from '../../hooks/useTheme'
 import { useTransactions } from '../../hooks/useTransactions'
 import ComingSoon from '../../pages/ComingSoon'
 import Dashboard from '../../pages/Dashboard'
+import Settings from '../../pages/Settings'
 import Transactions from '../../pages/Transactions'
 import Header from './Header'
 import Sidebar from './Sidebar'
@@ -12,7 +14,7 @@ function AppLayout() {
   const [activePage, setActivePage] = useState('overview')
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [transactions, setTransactions] = useTransactions()
-  const { theme, toggleTheme } = useTheme()
+  const { theme, setTheme, toggleTheme } = useTheme()
 
   useEffect(() => {
     if (!sidebarOpen) return
@@ -52,6 +54,14 @@ function AppLayout() {
     )
   }
 
+  const handleRestoreSampleData = () => {
+    setTransactions([...sampleTransactions])
+  }
+
+  const handleClearTransactions = () => {
+    setTransactions([])
+  }
+
   return (
     <div className="flex min-h-screen bg-background">
       <Sidebar
@@ -83,9 +93,21 @@ function AppLayout() {
             />
           )}
 
-          {activePage !== 'overview' && activePage !== 'transactions' && (
-            <ComingSoon title={currentPage.label} />
+          {activePage === 'settings' && (
+            <Settings
+              transactionCount={transactions.length}
+              theme={theme}
+              onChangeTheme={setTheme}
+              onRestoreSampleData={handleRestoreSampleData}
+              onClearTransactions={handleClearTransactions}
+            />
           )}
+
+          {activePage !== 'overview' &&
+            activePage !== 'transactions' &&
+            activePage !== 'settings' && (
+              <ComingSoon title={currentPage.label} />
+            )}
         </main>
       </div>
     </div>
