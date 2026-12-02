@@ -4,7 +4,14 @@ const tones = {
   danger: 'bg-negative-surface text-negative',
 }
 
-function SummaryCard({ title, value, description, icon: Icon, tone = 'brand' }) {
+function SummaryCard({
+  title,
+  value,
+  description,
+  icon: Icon,
+  tone = 'brand',
+  action,
+}) {
   return (
     <article className="rounded-2xl border border-border bg-surface p-5 shadow-sm transition hover:shadow-md">
       <div className="flex items-start justify-between gap-4">
@@ -20,7 +27,10 @@ function SummaryCard({ title, value, description, icon: Icon, tone = 'brand' }) 
           <Icon size={20} />
         </span>
       </div>
-      <p className="mt-4 text-xs text-muted">{description}</p>
+      <div className="mt-4 flex items-center justify-between gap-2">
+        <p className="text-xs text-muted">{description}</p>
+        {action}
+      </div>
     </article>
   )
 }

@@ -1,6 +1,7 @@
-import { lazy, Suspense } from 'react'
-import { ArrowDownRight, ArrowUpRight, Wallet } from 'lucide-react'
+import { lazy, Suspense, useState } from 'react'
+import { ArrowDownRight, ArrowUpRight, Pencil, Wallet } from 'lucide-react'
 import ChartCard from '../components/dashboard/ChartCard'
+import ManageTransactionsModal from '../components/dashboard/ManageTransactionsModal'
 import SummaryCard from '../components/dashboard/SummaryCard'
 import { currentMonth } from '../data/transactions'
 import { user } from '../data/user'
@@ -31,7 +32,25 @@ function ChartSkeleton() {
   )
 }
 
-function Dashboard({ transactions }) {
+function EditAction({ label, tone, onClick }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      className={`inline-flex shrink-0 items-center gap-1 text-xs font-medium transition hover:underline ${
+        tone === 'income' ? 'text-positive' : 'text-negative'
+      }`}
+    >
+      <Pencil size={12} />
+      Editar
+    </button>
+  )
+}
+
+function Dashboard({ transactions, onUpdateTransaction }) {
+  const [managingType, setManagingType] = useState(null)
+
   const monthlyTransactions = filterTransactionsByMonth(
     transactions,
     currentMonth,
@@ -39,6 +58,13 @@ function Dashboard({ transactions }) {
   const summary = summarizeTransactions(monthlyTransactions)
   const monthlyData = getMonthlyTotals(transactions, months)
   const categoryData = getExpensesByCategory(monthlyTransactions)
+
+  const incomeTransactions = monthlyTransactions
+    .filter((transaction) => transaction.type === 'income')
+    .sort((a, b) => b.date.localeCompare(a.date))
+  const expenseTransactions = monthlyTransactions
+    .filter((transaction) => transaction.type === 'expense')
+    .sort((a, b) => b.date.localeCompare(a.date))
 
   return (
     <section className="mx-auto w-full max-w-6xl space-y-6">
@@ -69,6 +95,13 @@ function Dashboard({ transactions }) {
             description="Entradas registradas neste mês"
             icon={ArrowUpRight}
             tone="brand"
+            action={
+              <EditAction
+                label="Editar receitas"
+                tone="income"
+                onClick={() => setManagingType('income')}
+              />
+            }
           />
           <SummaryCard
             title="Despesas"
@@ -76,6 +109,13 @@ function Dashboard({ transactions }) {
             description="Saídas registradas neste mês"
             icon={ArrowDownRight}
             tone="danger"
+            action={
+              <EditAction
+                label="Editar despesas"
+                tone="expense"
+                onClick={() => setManagingType('expense')}
+              />
+            }
           />
         </div>
       </div>
@@ -105,6 +145,19 @@ function Dashboard({ transactions }) {
           </ChartCard>
         </div>
       </div>
+
+      {managingType && (
+        <ManageTransactionsModal
+          type={managingType}
+          transactions={
+            managingType === 'income'
+              ? incomeTransactions
+              : expenseTransactions
+          }
+          onUpdate={onUpdateTransaction}
+          onClose={() => setManagingType(null)}
+        />
+      )}
     </section>
   )
 }

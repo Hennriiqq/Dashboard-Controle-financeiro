@@ -47,7 +47,7 @@ function Modal({ title, description, onClose, children }) {
 
     dialog.addEventListener('keydown', handleTab)
     return () => dialog.removeEventListener('keydown', handleTab)
-  }, [])
+  }, [children])
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center p-4 sm:items-center">
