@@ -1,8 +1,9 @@
-import { useEffect, useId } from 'react'
+import { useEffect, useId, useRef } from 'react'
 import { X } from 'lucide-react'
 
 function Modal({ title, description, onClose, children }) {
   const titleId = useId()
+  const dialogRef = useRef(null)
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow
@@ -20,6 +21,34 @@ function Modal({ title, description, onClose, children }) {
     }
   }, [onClose])
 
+  useEffect(() => {
+    const dialog = dialogRef.current
+    if (!dialog) return
+
+    const focusableElements = dialog.querySelectorAll(
+      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+    )
+    const firstElement = focusableElements[0]
+    const lastElement = focusableElements[focusableElements.length - 1]
+
+    if (!dialog.contains(document.activeElement)) firstElement?.focus()
+
+    const handleTab = (event) => {
+      if (event.key !== 'Tab' || focusableElements.length === 0) return
+
+      if (event.shiftKey && document.activeElement === firstElement) {
+        event.preventDefault()
+        lastElement.focus()
+      } else if (!event.shiftKey && document.activeElement === lastElement) {
+        event.preventDefault()
+        firstElement.focus()
+      }
+    }
+
+    dialog.addEventListener('keydown', handleTab)
+    return () => dialog.removeEventListener('keydown', handleTab)
+  }, [])
+
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center p-4 sm:items-center">
       <div
@@ -29,6 +58,7 @@ function Modal({ title, description, onClose, children }) {
       />
 
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}

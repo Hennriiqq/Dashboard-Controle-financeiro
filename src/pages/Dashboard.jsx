@@ -1,7 +1,6 @@
+import { lazy, Suspense } from 'react'
 import { ArrowDownRight, ArrowUpRight, Wallet } from 'lucide-react'
 import ChartCard from '../components/dashboard/ChartCard'
-import ExpensesByCategoryChart from '../components/dashboard/ExpensesByCategoryChart'
-import IncomeExpenseChart from '../components/dashboard/IncomeExpenseChart'
 import SummaryCard from '../components/dashboard/SummaryCard'
 import { currentMonth } from '../data/transactions'
 import { user } from '../data/user'
@@ -15,6 +14,22 @@ import {
 } from '../utils/finance'
 
 const months = getLastMonthKeys(6)
+
+const IncomeExpenseChart = lazy(() =>
+  import('../components/dashboard/IncomeExpenseChart'),
+)
+const ExpensesByCategoryChart = lazy(() =>
+  import('../components/dashboard/ExpensesByCategoryChart'),
+)
+
+function ChartSkeleton() {
+  return (
+    <div className="animate-pulse">
+      <div className="mb-4 h-3 w-28 rounded-full bg-surface-muted" />
+      <div className="h-64 rounded-xl bg-surface-muted" />
+    </div>
+  )
+}
 
 function Dashboard({ transactions }) {
   const monthlyTransactions = filterTransactionsByMonth(
@@ -72,17 +87,21 @@ function Dashboard({ transactions }) {
             title="Evolução mensal"
             description="Receitas e despesas nos últimos 6 meses"
           >
-            <IncomeExpenseChart data={monthlyData} />
+            <Suspense fallback={<ChartSkeleton />}>
+              <IncomeExpenseChart data={monthlyData} />
+            </Suspense>
           </ChartCard>
 
           <ChartCard
             title="Gastos por categoria"
             description="Distribuição das despesas do mês atual"
           >
-            <ExpensesByCategoryChart
-              data={categoryData}
-              total={summary.expenses}
-            />
+            <Suspense fallback={<ChartSkeleton />}>
+              <ExpensesByCategoryChart
+                data={categoryData}
+                total={summary.expenses}
+              />
+            </Suspense>
           </ChartCard>
         </div>
       </div>
