@@ -3,8 +3,9 @@ import { navItems } from '../../data/navigation'
 import { sampleTransactions } from '../../data/transactions'
 import { useTheme } from '../../hooks/useTheme'
 import { useTransactions } from '../../hooks/useTransactions'
-import ComingSoon from '../../pages/ComingSoon'
+import Categories from '../../pages/Categories'
 import Dashboard from '../../pages/Dashboard'
+import Reports from '../../pages/Reports'
 import Settings from '../../pages/Settings'
 import Transactions from '../../pages/Transactions'
 import Header from './Header'
@@ -93,6 +94,14 @@ function AppLayout() {
             />
           )}
 
+          {activePage === 'categories' && (
+            <Categories transactions={transactions} />
+          )}
+
+          {activePage === 'reports' && (
+            <Reports transactions={transactions} />
+          )}
+
           {activePage === 'settings' && (
             <Settings
               transactionCount={transactions.length}
@@ -102,12 +111,6 @@ function AppLayout() {
               onClearTransactions={handleClearTransactions}
             />
           )}
-
-          {activePage !== 'overview' &&
-            activePage !== 'transactions' &&
-            activePage !== 'settings' && (
-              <ComingSoon title={currentPage.label} />
-            )}
         </main>
       </div>
     </div>

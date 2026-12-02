@@ -85,17 +85,26 @@ export function getMonthlyTotals(transactions, months) {
   })
 }
 
-export function getExpensesByCategory(transactions) {
+export function getCategoryTotals(transactions, type) {
   const totals = transactions.reduce((accumulator, transaction) => {
-    if (transaction.type !== 'expense') return accumulator
+    if (transaction.type !== type) return accumulator
 
-    accumulator[transaction.category] =
-      (accumulator[transaction.category] ?? 0) + transaction.amount
+    const current = accumulator[transaction.category] ?? {
+      amount: 0,
+      count: 0,
+    }
+    current.amount += transaction.amount
+    current.count += 1
+    accumulator[transaction.category] = current
 
     return accumulator
   }, {})
 
   return Object.entries(totals)
-    .map(([category, amount]) => ({ category, amount }))
+    .map(([category, { amount, count }]) => ({ category, amount, count }))
     .sort((a, b) => b.amount - a.amount)
+}
+
+export function getExpensesByCategory(transactions) {
+  return getCategoryTotals(transactions, 'expense')
 }
