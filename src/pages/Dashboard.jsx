@@ -1,5 +1,23 @@
-import { LayoutDashboard } from 'lucide-react'
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  ChartPie,
+  Wallet,
+} from 'lucide-react'
+import SummaryCard from '../components/dashboard/SummaryCard'
+import { currentMonth, sampleTransactions } from '../data/transactions'
 import { user } from '../data/user'
+import {
+  filterTransactionsByMonth,
+  formatCurrency,
+  summarizeTransactions,
+} from '../utils/finance'
+
+const monthlyTransactions = filterTransactionsByMonth(
+  sampleTransactions,
+  currentMonth,
+)
+const summary = summarizeTransactions(monthlyTransactions)
 
 function Dashboard() {
   return (
@@ -13,15 +31,45 @@ function Dashboard() {
         </p>
       </div>
 
-      <div className="flex min-h-72 flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
-        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-50 text-brand-600">
-          <LayoutDashboard size={22} />
+      <div>
+        <h3 className="mb-3 text-sm font-semibold text-slate-900">
+          Resumo do mês
+        </h3>
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          <SummaryCard
+            title="Saldo do mês"
+            value={formatCurrency(summary.balance)}
+            description="Resultado das receitas menos as despesas"
+            icon={Wallet}
+            tone="dark"
+          />
+          <SummaryCard
+            title="Receitas"
+            value={formatCurrency(summary.income)}
+            description="Entradas registradas neste mês"
+            icon={ArrowUpRight}
+            tone="brand"
+          />
+          <SummaryCard
+            title="Despesas"
+            value={formatCurrency(summary.expenses)}
+            description="Saídas registradas neste mês"
+            icon={ArrowDownRight}
+            tone="danger"
+          />
+        </div>
+      </div>
+
+      <div className="flex min-h-64 flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
+        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-500">
+          <ChartPie size={22} />
         </span>
         <h3 className="mt-4 text-base font-semibold text-slate-900">
-          Seu dashboard começa aqui
+          Mais detalhes em breve
         </h3>
         <p className="mt-1 max-w-sm text-sm text-slate-500">
-          Os indicadores de saldo, receitas e despesas aparecerão nesta área.
+          Os gráficos e a lista de transações serão adicionados nas próximas
+          etapas.
         </p>
       </div>
     </section>
