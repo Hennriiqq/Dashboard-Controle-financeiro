@@ -1,5 +1,5 @@
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
-import { currentMonth } from '../data/transactions'
+import { currentMonth } from '../utils/date'
 import {
   filterTransactionsByMonth,
   formatCurrency,

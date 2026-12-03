@@ -1,17 +1,16 @@
 import { useEffect, useState } from 'react'
-import { sampleTransactions } from '../data/transactions'
 
-const STORAGE_KEY = 'dashboard-controle-financeiro:transactions:v1'
+const STORAGE_KEY = 'dashboard-controle-financeiro:transactions:v2'
 
 function loadTransactions() {
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY)
-    if (!stored) return sampleTransactions
+    if (!stored) return []
 
     const parsed = JSON.parse(stored)
-    return Array.isArray(parsed) ? parsed : sampleTransactions
+    return Array.isArray(parsed) ? parsed : []
   } catch {
-    return sampleTransactions
+    return []
   }
 }
 

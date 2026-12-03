@@ -10,10 +10,6 @@ const compactCurrencyFormatter = new Intl.NumberFormat('pt-BR', {
   maximumFractionDigits: 1,
 })
 
-const shortMonthFormatter = new Intl.DateTimeFormat('pt-BR', {
-  month: 'short',
-})
-
 export function formatCurrency(value) {
   return currencyFormatter.format(value)
 }
@@ -50,25 +46,6 @@ export function summarizeTransactions(transactions) {
       expenseCount: 0,
     },
   )
-}
-
-export function getLastMonthKeys(count) {
-  const now = new Date()
-
-  return Array.from({ length: count }, (_, index) => {
-    const date = new Date(
-      now.getFullYear(),
-      now.getMonth() - (count - 1 - index),
-      1,
-    )
-    const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`
-    const label = shortMonthFormatter.format(date).replace('.', '')
-
-    return {
-      key,
-      label: label.charAt(0).toUpperCase() + label.slice(1),
-    }
-  })
 }
 
 export function getMonthlyTotals(transactions, months) {

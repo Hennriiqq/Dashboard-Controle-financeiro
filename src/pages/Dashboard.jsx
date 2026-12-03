@@ -10,18 +10,22 @@ import ChartCard from '../components/dashboard/ChartCard'
 import ManageTransactionsModal from '../components/dashboard/ManageTransactionsModal'
 import SummaryCard from '../components/dashboard/SummaryCard'
 import TransactionModal from '../components/transactions/TransactionModal'
-import { currentMonth } from '../data/transactions'
-import { user } from '../data/user'
+import PeriodNavigator from '../components/ui/PeriodNavigator'
+import {
+  currentMonth,
+  formatMonthLabel,
+  getMonthKeysEndingAt,
+  shiftMonthKey,
+} from '../utils/date'
 import {
   filterTransactionsByMonth,
   formatCurrency,
   getExpensesByCategory,
-  getLastMonthKeys,
   getMonthlyTotals,
   summarizeTransactions,
 } from '../utils/finance'
 
-const months = getLastMonthKeys(6)
+const CHART_MONTHS = 6
 
 const IncomeExpenseChart = lazy(() =>
   import('../components/dashboard/IncomeExpenseChart'),
@@ -58,11 +62,13 @@ function CardAction({ label, text, tone, onClick, icon: Icon }) {
 function Dashboard({ transactions, onAddTransaction, onUpdateTransaction }) {
   const [managingType, setManagingType] = useState(null)
   const [addingType, setAddingType] = useState(null)
+  const [selectedMonth, setSelectedMonth] = useState(currentMonth)
 
   const monthlyTransactions = filterTransactionsByMonth(
     transactions,
-    currentMonth,
+    selectedMonth,
   )
+  const months = getMonthKeysEndingAt(selectedMonth, CHART_MONTHS)
   const summary = summarizeTransactions(monthlyTransactions)
   const monthlyData = getMonthlyTotals(transactions, months)
   const categoryData = getExpensesByCategory(monthlyTransactions)
@@ -76,13 +82,25 @@ function Dashboard({ transactions, onAddTransaction, onUpdateTransaction }) {
 
   return (
     <section className="mx-auto w-full max-w-6xl space-y-6">
-      <div>
-        <h2 className="text-2xl font-semibold tracking-tight text-foreground">
-          Bem-vindo de volta, {user.shortName}
-        </h2>
-        <p className="mt-1 text-sm text-muted">
-          Aqui está uma visão geral da sua vida financeira.
-        </p>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <h2 className="text-2xl font-semibold tracking-tight text-foreground">
+            Bem-vindo de volta
+          </h2>
+          <p className="mt-1 text-sm text-muted">
+            Aqui está uma visão geral da sua vida financeira.
+          </p>
+        </div>
+
+        <PeriodNavigator
+          label={formatMonthLabel(selectedMonth)}
+          onPrevious={() =>
+            setSelectedMonth((month) => shiftMonthKey(month, -1))
+          }
+          onNext={() => setSelectedMonth((month) => shiftMonthKey(month, 1))}
+          previousLabel="Mês anterior"
+          nextLabel="Próximo mês"
+        />
       </div>
 
       <div>
@@ -154,8 +172,8 @@ function Dashboard({ transactions, onAddTransaction, onUpdateTransaction }) {
         <h3 className="mb-3 text-sm font-semibold text-foreground">Análises</h3>
         <div className="grid gap-4 xl:grid-cols-2">
           <ChartCard
-            title="Evolução mensal"
-            description="Receitas e despesas nos últimos 6 meses"
+            title="Últimos meses"
+            description={`Receitas e despesas nos 6 meses até ${formatMonthLabel(selectedMonth)}`}
           >
             <Suspense fallback={<ChartSkeleton />}>
               <IncomeExpenseChart data={monthlyData} />
@@ -164,7 +182,7 @@ function Dashboard({ transactions, onAddTransaction, onUpdateTransaction }) {
 
           <ChartCard
             title="Gastos por categoria"
-            description="Distribuição das despesas do mês atual"
+            description={`Distribuição das despesas de ${formatMonthLabel(selectedMonth)}`}
           >
             <Suspense fallback={<ChartSkeleton />}>
               <ExpensesByCategoryChart

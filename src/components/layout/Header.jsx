@@ -1,5 +1,4 @@
 import { CalendarDays, Menu, Moon, Sun } from 'lucide-react'
-import { user } from '../../data/user'
 
 const monthLabel = new Intl.DateTimeFormat('pt-BR', {
   month: 'long',
@@ -39,15 +38,6 @@ function Header({ title, onOpenSidebar, theme, onToggleTheme }) {
         >
           {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
         </button>
-
-        <div className="flex items-center gap-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-positive-surface text-xs font-semibold text-positive">
-            {user.initials}
-          </span>
-          <span className="hidden text-sm font-medium text-foreground md:block">
-            {user.shortName}
-          </span>
-        </div>
       </div>
     </header>
   )

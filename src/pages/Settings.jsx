@@ -1,15 +1,8 @@
 import { useState } from 'react'
-import { Database, Palette, RotateCcw, Trash2 } from 'lucide-react'
+import { Database, Palette, Trash2 } from 'lucide-react'
 import ConfirmDialog from '../components/ui/ConfirmDialog'
 
 const confirmContent = {
-  restore: {
-    title: 'Restaurar dados de exemplo?',
-    description:
-      'As transações atuais serão substituídas pelos dados de exemplo do projeto.',
-    confirmLabel: 'Restaurar',
-    tone: 'brand',
-  },
   clear: {
     title: 'Apagar todas as transações?',
     description:
@@ -23,13 +16,11 @@ function Settings({
   transactionCount,
   theme,
   onChangeTheme,
-  onRestoreSampleData,
   onClearTransactions,
 }) {
   const [confirmAction, setConfirmAction] = useState(null)
 
   const handleConfirm = () => {
-    if (confirmAction === 'restore') onRestoreSampleData()
     if (confirmAction === 'clear') onClearTransactions()
 
     setConfirmAction(null)
@@ -107,14 +98,6 @@ function Settings({
         </div>
 
         <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-          <button
-            type="button"
-            onClick={() => setConfirmAction('restore')}
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-surface px-4 py-2.5 text-sm font-semibold text-foreground transition hover:bg-surface-muted"
-          >
-            <RotateCcw size={16} />
-            Restaurar dados de exemplo
-          </button>
           <button
             type="button"
             onClick={() => setConfirmAction('clear')}

@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { navItems } from '../../data/navigation'
-import { sampleTransactions } from '../../data/transactions'
 import { useTheme } from '../../hooks/useTheme'
 import { useTransactions } from '../../hooks/useTransactions'
 import Categories from '../../pages/Categories'
@@ -55,10 +54,6 @@ function AppLayout() {
     )
   }
 
-  const handleRestoreSampleData = () => {
-    setTransactions([...sampleTransactions])
-  }
-
   const handleClearTransactions = () => {
     setTransactions([])
   }
@@ -111,7 +106,6 @@ function AppLayout() {
               transactionCount={transactions.length}
               theme={theme}
               onChangeTheme={setTheme}
-              onRestoreSampleData={handleRestoreSampleData}
               onClearTransactions={handleClearTransactions}
             />
           )}

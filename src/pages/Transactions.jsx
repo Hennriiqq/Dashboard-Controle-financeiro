@@ -12,8 +12,7 @@ import {
 import TransactionModal from '../components/transactions/TransactionModal'
 import ConfirmDialog from '../components/ui/ConfirmDialog'
 import { categories } from '../data/categories'
-import { currentMonth } from '../data/transactions'
-import { formatDate } from '../utils/date'
+import { currentMonth, formatDate } from '../utils/date'
 import { formatCurrency } from '../utils/finance'
 
 const fieldClass =

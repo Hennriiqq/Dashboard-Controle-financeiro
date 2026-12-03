@@ -4,13 +4,13 @@ Dashboard pessoal para acompanhar receitas, despesas, saldo e categorias, com te
 
 ## Funcionalidades
 
-- Resumo mensal com saldo, receitas e despesas
-- Gráficos de evolução dos últimos 6 meses e de gastos por categoria
+- Resumo mensal com saldo, receitas e despesas, com navegação mês a mês
+- Gráficos de evolução dos 6 meses até o mês selecionado e de gastos por categoria
 - Cadastro, edição e exclusão de transações em modal
 - Filtros por busca, tipo, categoria e mês
 - Página de categorias com a distribuição de receitas e despesas
-- Relatórios com médias e detalhamento mensal
-- Configurações para alternar o tema, restaurar dados de exemplo e apagar tudo
+- Relatórios com médias e detalhamento mensal, com navegação ano a ano
+- Configurações para alternar o tema e apagar todas as transações
 - Persistência automática no `localStorage`
 - Layout responsivo: sidebar fixa no desktop e drawer no mobile
 - Acessibilidade: foco preso nos modais, fechamento com `Esc` e labels nos campos
@@ -43,7 +43,7 @@ src/
     layout/      # sidebar, header e layout geral
     transactions/# modal de transação
     ui/          # modal e diálogo de confirmação
-  data/          # dados de exemplo, categorias e navegação
+  data/          # categorias e navegação
   hooks/         # tema e persistência das transações
   pages/         # dashboard, transações, categorias, relatórios e configurações
   utils/         # cálculos, formatação de moeda e datas
@@ -51,6 +51,6 @@ src/
 
 ## Dados e tema
 
-Os dados de exemplo são carregados no primeiro acesso e, a partir daí, tudo fica salvo no `localStorage` do navegador. Para voltar aos dados iniciais ou apagar tudo, use a página **Configurações**.
+As transações começam vazias no primeiro acesso e ficam salvas no `localStorage` do navegador. Para apagar todos os lançamentos, use a página **Configurações**.
 
 O tema escuro é o padrão. A preferência pode ser alterada pelo botão no header ou em **Configurações** e também fica salva no navegador.

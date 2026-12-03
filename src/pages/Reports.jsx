@@ -1,14 +1,15 @@
+import { useState } from 'react'
 import { ArrowDownRight, ArrowUpRight, Wallet } from 'lucide-react'
 import SummaryCard from '../components/dashboard/SummaryCard'
-import {
-  formatCurrency,
-  getLastMonthKeys,
-  getMonthlyTotals,
-} from '../utils/finance'
+import PeriodNavigator from '../components/ui/PeriodNavigator'
+import { getYearMonthKeys } from '../utils/date'
+import { formatCurrency, getMonthlyTotals } from '../utils/finance'
 
-const months = getLastMonthKeys(6)
+const currentYear = new Date().getFullYear()
 
 function Reports({ transactions }) {
+  const [selectedYear, setSelectedYear] = useState(currentYear)
+  const months = getYearMonthKeys(selectedYear)
   const monthlyData = getMonthlyTotals(transactions, months)
 
   const totals = monthlyData.reduce(
@@ -26,27 +27,37 @@ function Reports({ transactions }) {
 
   return (
     <section className="mx-auto w-full max-w-6xl space-y-6">
-      <div>
-        <h2 className="text-2xl font-semibold tracking-tight text-foreground">
-          Relatórios
-        </h2>
-        <p className="mt-1 text-sm text-muted">
-          Resumo dos últimos 6 meses das suas finanças.
-        </p>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <h2 className="text-2xl font-semibold tracking-tight text-foreground">
+            Relatórios
+          </h2>
+          <p className="mt-1 text-sm text-muted">
+            Resumo do ano de {selectedYear} das suas finanças.
+          </p>
+        </div>
+
+        <PeriodNavigator
+          label={`Ano de ${selectedYear}`}
+          onPrevious={() => setSelectedYear((year) => year - 1)}
+          onNext={() => setSelectedYear((year) => year + 1)}
+          previousLabel="Ano anterior"
+          nextLabel="Próximo ano"
+        />
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         <SummaryCard
           title="Média de receitas"
           value={formatCurrency(averageIncome)}
-          description="Por mês no período"
+          description={`Por mês em ${selectedYear}`}
           icon={ArrowUpRight}
           tone="brand"
         />
         <SummaryCard
           title="Média de despesas"
           value={formatCurrency(averageExpenses)}
-          description="Por mês no período"
+          description={`Por mês em ${selectedYear}`}
           icon={ArrowDownRight}
           tone="danger"
         />
