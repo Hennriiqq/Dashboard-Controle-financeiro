@@ -1,5 +1,6 @@
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
-import { currentMonth } from '../utils/date'
+import PeriodNavigator from '../components/ui/PeriodNavigator'
+import { formatMonthLabel, shiftMonthKey } from '../utils/date'
 import {
   filterTransactionsByMonth,
   formatCurrency,
@@ -81,36 +82,44 @@ function CategoryCard({
   )
 }
 
-function Categories({ transactions }) {
+function Categories({ transactions, selectedMonth, onMonthChange }) {
   const monthlyTransactions = filterTransactionsByMonth(
     transactions,
-    currentMonth,
+    selectedMonth,
   )
+  const monthLabel = formatMonthLabel(selectedMonth)
   const expenseData = getCategoryTotals(monthlyTransactions, 'expense')
   const incomeData = getCategoryTotals(monthlyTransactions, 'income')
 
-  const totalExpenses = expenseData.reduce(
-    (sum, item) => sum + item.amount,
-    0,
-  )
+  const totalExpenses = expenseData.reduce((sum, item) => sum + item.amount, 0)
   const totalIncome = incomeData.reduce((sum, item) => sum + item.amount, 0)
 
   return (
     <section className="mx-auto w-full max-w-6xl space-y-6">
-      <div>
-        <h2 className="text-2xl font-semibold tracking-tight text-foreground">
-          Categorias
-        </h2>
-        <p className="mt-1 text-sm text-muted">
-          Como suas receitas e despesas se distribuem neste mês.
-        </p>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <h2 className="text-2xl font-semibold tracking-tight text-foreground">
+            Categorias
+          </h2>
+          <p className="mt-1 text-sm text-muted">
+            Como suas receitas e despesas se distribuem em {monthLabel}.
+          </p>
+        </div>
+
+        <PeriodNavigator
+          label={monthLabel}
+          onPrevious={() => onMonthChange(shiftMonthKey(selectedMonth, -1))}
+          onNext={() => onMonthChange(shiftMonthKey(selectedMonth, 1))}
+          previousLabel="Mês anterior"
+          nextLabel="Próximo mês"
+        />
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
         <CategoryCard
           title="Despesas"
           description={`${formatCurrency(totalExpenses)} no total`}
-          emptyLabel="Nenhuma despesa registrada neste mês."
+          emptyLabel={`Nenhuma despesa registrada em ${monthLabel}.`}
           icon={ArrowDownRight}
           tone="negative"
           data={expenseData}
@@ -118,7 +127,7 @@ function Categories({ transactions }) {
         <CategoryCard
           title="Receitas"
           description={`${formatCurrency(totalIncome)} no total`}
-          emptyLabel="Nenhuma receita registrada neste mês."
+          emptyLabel={`Nenhuma receita registrada em ${monthLabel}.`}
           icon={ArrowUpRight}
           tone="positive"
           data={incomeData}

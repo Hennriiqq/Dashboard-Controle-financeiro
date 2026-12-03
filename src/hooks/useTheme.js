@@ -2,6 +2,16 @@ import { useEffect, useState } from 'react'
 
 const STORAGE_KEY = 'dashboard-controle-financeiro:theme:v1'
 
+function getSystemTheme() {
+  try {
+    return window.matchMedia('(prefers-color-scheme: light)').matches
+      ? 'light'
+      : 'dark'
+  } catch {
+    return 'dark'
+  }
+}
+
 function getInitialTheme() {
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY)
@@ -10,7 +20,7 @@ function getInitialTheme() {
     // Ignora falhas de leitura do armazenamento.
   }
 
-  return 'dark'
+  return getSystemTheme()
 }
 
 export function useTheme() {
@@ -21,7 +31,7 @@ export function useTheme() {
     document.documentElement.classList.toggle('dark', isDark)
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', isDark ? '#0a0616' : '#faf7ff')
+      ?.setAttribute('content', isDark ? '#0a0616' : '#ebe0fd')
 
     try {
       window.localStorage.setItem(STORAGE_KEY, theme)

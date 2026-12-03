@@ -76,4 +76,6 @@ export function getTodayKey() {
   return `${year}-${month}-${day}`
 }
 
-export const currentMonth = getMonthKey()
+export function getCurrentMonthKey() {
+  return getMonthKey()
+}

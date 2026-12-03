@@ -1,8 +1,7 @@
 import { useId, useState } from 'react'
-import { categories } from '../../data/categories'
+import { getCategoriesByType, getDefaultCategory } from '../../data/categories'
 import { getTodayKey } from '../../utils/date'
 
-const today = getTodayKey()
 const inputClass =
   'mt-1 w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-sm text-foreground shadow-sm outline-none transition placeholder:text-muted focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20'
 const errorClass =
@@ -15,18 +14,32 @@ function TransactionForm({
   onCancel,
 }) {
   const formId = useId()
-  const [description, setDescription] = useState(
-    transaction?.description ?? '',
-  )
+  const typeGroupId = `${formId}-type`
+  const [description, setDescription] = useState(transaction?.description ?? '')
   const [amount, setAmount] = useState(
     transaction ? String(transaction.amount) : '',
   )
   const [type, setType] = useState(transaction?.type ?? defaultType)
   const [category, setCategory] = useState(
-    transaction?.category ?? 'Alimentação',
+    transaction?.category ??
+      getDefaultCategory(transaction?.type ?? defaultType),
   )
-  const [date, setDate] = useState(transaction?.date ?? today)
+  const [date, setDate] = useState(() => transaction?.date ?? getTodayKey())
   const [errors, setErrors] = useState({})
+
+  const typeCategories = getCategoriesByType(type)
+  const availableCategories = typeCategories.includes(category)
+    ? typeCategories
+    : [...typeCategories, category]
+
+  const handleTypeChange = (nextType) => {
+    setType(nextType)
+
+    const nextCategories = getCategoriesByType(nextType)
+    setCategory((current) =>
+      nextCategories.includes(current) ? current : getDefaultCategory(nextType),
+    )
+  }
 
   const handleSubmit = (event) => {
     event.preventDefault()
@@ -63,11 +76,17 @@ function TransactionForm({
   return (
     <form onSubmit={handleSubmit} className="space-y-4" noValidate>
       <div>
-        <span className="text-sm font-medium text-foreground">Tipo</span>
-        <div className="mt-1 grid grid-cols-2 gap-2 rounded-xl bg-surface-muted p-1">
+        <span id={typeGroupId} className="text-sm font-medium text-foreground">
+          Tipo
+        </span>
+        <div
+          role="group"
+          aria-labelledby={typeGroupId}
+          className="mt-1 grid grid-cols-2 gap-2 rounded-xl bg-surface-muted p-1"
+        >
           <button
             type="button"
-            onClick={() => setType('income')}
+            onClick={() => handleTypeChange('income')}
             aria-pressed={type === 'income'}
             className={`rounded-lg px-3 py-2 text-sm font-semibold transition ${
               type === 'income'
@@ -79,7 +98,7 @@ function TransactionForm({
           </button>
           <button
             type="button"
-            onClick={() => setType('expense')}
+            onClick={() => handleTypeChange('expense')}
             aria-pressed={type === 'expense'}
             className={`rounded-lg px-3 py-2 text-sm font-semibold transition ${
               type === 'expense'
@@ -152,7 +171,7 @@ function TransactionForm({
             onChange={(event) => setCategory(event.target.value)}
             className={inputClass}
           >
-            {categories.map((item) => (
+            {availableCategories.map((item) => (
               <option key={item} value={item}>
                 {item}
               </option>

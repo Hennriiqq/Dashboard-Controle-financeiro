@@ -1,10 +1,4 @@
-import {
-  Cell,
-  Pie,
-  PieChart,
-  ResponsiveContainer,
-  Tooltip,
-} from 'recharts'
+import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts'
 import { formatCurrency } from '../../utils/finance'
 
 const colors = [
@@ -39,14 +33,22 @@ function ExpensesByCategoryChart({ data, total }) {
   if (data.length === 0) {
     return (
       <div className="flex h-52 items-center justify-center text-sm text-muted">
-        Nenhuma despesa registrada neste mês.
+        Nenhuma despesa registrada no período selecionado.
       </div>
     )
   }
 
+  const summary = data
+    .map((entry) => `${entry.category}: ${formatCurrency(entry.amount)}`)
+    .join('; ')
+
   return (
     <div className="flex flex-col items-center gap-6 sm:flex-row">
-      <div className="relative h-52 w-52 shrink-0">
+      <div
+        className="relative h-52 w-52 shrink-0"
+        role="img"
+        aria-label={`Gráfico de despesas por categoria. ${summary}`}
+      >
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
             <Pie
@@ -96,6 +98,9 @@ function ExpensesByCategoryChart({ data, total }) {
                 <span className="truncate">{entry.category}</span>
               </span>
               <span className="shrink-0 text-xs font-medium text-muted">
+                <span className="sr-only">
+                  {formatCurrency(entry.amount)} —{' '}
+                </span>
                 {percentage.toFixed(0)}%
               </span>
             </li>

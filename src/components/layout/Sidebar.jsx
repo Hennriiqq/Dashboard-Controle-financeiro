@@ -1,7 +1,27 @@
+import { useEffect, useRef } from 'react'
 import { Wallet, X } from 'lucide-react'
 import { navItems } from '../../data/navigation'
+import { useMediaQuery } from '../../hooks/useMediaQuery'
 
-function Sidebar({ activePage, open, onClose, onNavigate }) {
+function Sidebar({ activePage, open, onClose, onNavigate, returnFocusRef }) {
+  const isDesktop = useMediaQuery('(min-width: 1024px)')
+  const closeButtonRef = useRef(null)
+  const wasOpenRef = useRef(false)
+  const isHidden = !isDesktop && !open
+
+  useEffect(() => {
+    if (!isDesktop && open) {
+      wasOpenRef.current = true
+      closeButtonRef.current?.focus()
+      return
+    }
+
+    if (!isDesktop && !open && wasOpenRef.current) {
+      wasOpenRef.current = false
+      returnFocusRef?.current?.focus()
+    }
+  }, [isDesktop, open, returnFocusRef])
+
   return (
     <>
       <div
@@ -17,6 +37,7 @@ function Sidebar({ activePage, open, onClose, onNavigate }) {
           open ? 'translate-x-0' : '-translate-x-full'
         }`}
         aria-label="Menu principal"
+        inert={isHidden}
       >
         <div className="flex h-16 items-center justify-between border-b border-border px-4">
           <div className="flex items-center gap-3">
@@ -29,6 +50,7 @@ function Sidebar({ activePage, open, onClose, onNavigate }) {
             </div>
           </div>
           <button
+            ref={closeButtonRef}
             type="button"
             onClick={onClose}
             className="rounded-lg p-1.5 text-muted transition hover:bg-surface-muted hover:text-foreground lg:hidden"

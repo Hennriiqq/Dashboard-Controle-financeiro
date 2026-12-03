@@ -1,9 +1,10 @@
 import { Menu, Moon, Sun } from 'lucide-react'
 
-function Header({ title, onOpenSidebar, theme, onToggleTheme }) {
+function Header({ title, onOpenSidebar, theme, onToggleTheme, menuButtonRef }) {
   return (
     <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-border bg-surface/80 px-4 backdrop-blur sm:px-6">
       <button
+        ref={menuButtonRef}
         type="button"
         onClick={onOpenSidebar}
         className="rounded-lg p-2 text-muted-foreground transition hover:bg-surface-muted hover:text-foreground lg:hidden"

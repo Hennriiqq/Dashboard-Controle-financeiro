@@ -7,6 +7,7 @@ import Modal from '../ui/Modal'
 
 function ManageTransactionsModal({
   type,
+  monthLabel,
   transactions,
   onUpdate,
   onClose,
@@ -35,7 +36,7 @@ function ManageTransactionsModal({
       description={
         editingTransaction
           ? 'Atualize os dados do lançamento selecionado.'
-          : `Lançamentos de ${isIncome ? 'receita' : 'despesa'} do mês atual.`
+          : `Lançamentos de ${isIncome ? 'receita' : 'despesa'} em ${monthLabel}.`
       }
       onClose={onClose}
     >
@@ -60,8 +61,8 @@ function ManageTransactionsModal({
 
           {transactions.length === 0 ? (
             <p className="rounded-xl border border-dashed border-border px-4 py-10 text-center text-sm text-muted">
-              Nenhum lançamento de {isIncome ? 'receita' : 'despesa'} neste
-              mês.
+              Nenhum lançamento de {isIncome ? 'receita' : 'despesa'} em{' '}
+              {monthLabel}.
             </p>
           ) : (
             <ul className="max-h-80 space-y-2 overflow-y-auto pr-1">

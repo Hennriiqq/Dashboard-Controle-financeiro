@@ -1,15 +1,15 @@
-import { useState } from 'react'
-import { Database, Palette, Trash2 } from 'lucide-react'
+import { useRef, useState } from 'react'
+import { Database, Download, Palette, Trash2, Upload } from 'lucide-react'
 import ConfirmDialog from '../components/ui/ConfirmDialog'
+import { useToast } from '../hooks/useToast'
+import { extractTransactionsFromBackup } from '../utils/transactions'
 
-const confirmContent = {
-  clear: {
-    title: 'Apagar todas as transações?',
-    description:
-      'Todos os lançamentos salvos neste navegador serão removidos. Esta ação não pode ser desfeita.',
-    confirmLabel: 'Apagar tudo',
-    tone: 'danger',
-  },
+const clearConfirmation = {
+  title: 'Apagar todas as transações?',
+  description:
+    'Todos os lançamentos salvos neste navegador serão removidos. Esta ação não pode ser desfeita.',
+  confirmLabel: 'Apagar tudo',
+  tone: 'danger',
 }
 
 function Settings({
@@ -17,16 +17,68 @@ function Settings({
   theme,
   onChangeTheme,
   onClearTransactions,
+  onExportTransactions,
+  onImportTransactions,
 }) {
   const [confirmAction, setConfirmAction] = useState(null)
+  const [pendingImport, setPendingImport] = useState(null)
+  const fileInputRef = useRef(null)
+  const { notify } = useToast()
 
   const handleConfirm = () => {
     if (confirmAction === 'clear') onClearTransactions()
 
+    if (confirmAction === 'import' && pendingImport) {
+      onImportTransactions(pendingImport)
+      setPendingImport(null)
+    }
+
     setConfirmAction(null)
   }
 
-  const confirmation = confirmAction ? confirmContent[confirmAction] : null
+  const handleImportFile = async (event) => {
+    const file = event.target.files?.[0]
+    event.target.value = ''
+
+    if (!file) return
+
+    try {
+      const content = await file.text()
+      const imported = extractTransactionsFromBackup(JSON.parse(content))
+
+      if (imported.length === 0) {
+        notify(
+          'Nenhuma transação válida foi encontrada no arquivo escolhido.',
+          'error',
+        )
+        return
+      }
+
+      setPendingImport(imported)
+      setConfirmAction('import')
+    } catch {
+      notify(
+        'Não foi possível ler o arquivo. Verifique se é um backup JSON válido.',
+        'error',
+      )
+    }
+  }
+
+  const confirmation =
+    confirmAction === 'clear'
+      ? clearConfirmation
+      : confirmAction === 'import' && pendingImport
+        ? {
+            title: 'Importar backup?',
+            description: `${pendingImport.length} ${
+              pendingImport.length === 1
+                ? 'transação válida'
+                : 'transações válidas'
+            } substituirão todos os lançamentos salvos neste navegador.`,
+            confirmLabel: 'Importar',
+            tone: 'brand',
+          }
+        : null
 
   return (
     <section className="mx-auto w-full max-w-3xl space-y-6">
@@ -97,7 +149,24 @@ function Settings({
           </div>
         </div>
 
-        <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+        <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+          <button
+            type="button"
+            onClick={onExportTransactions}
+            disabled={transactionCount === 0}
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-surface px-4 py-2.5 text-sm font-semibold text-foreground transition hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <Download size={16} />
+            Exportar backup
+          </button>
+          <button
+            type="button"
+            onClick={() => fileInputRef.current?.click()}
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-surface px-4 py-2.5 text-sm font-semibold text-foreground transition hover:bg-surface-muted"
+          >
+            <Upload size={16} />
+            Importar backup
+          </button>
           <button
             type="button"
             onClick={() => setConfirmAction('clear')}
@@ -108,9 +177,19 @@ function Settings({
           </button>
         </div>
 
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept="application/json,.json"
+          className="sr-only"
+          tabIndex={-1}
+          onChange={handleImportFile}
+        />
+
         <p className="mt-4 text-xs text-muted">
           Os dados ficam salvos apenas no localStorage deste navegador. Nada é
-          enviado para servidores.
+          enviado para servidores. A importação de um backup substitui os
+          lançamentos atuais.
         </p>
       </div>
 
@@ -121,7 +200,10 @@ function Settings({
           confirmLabel={confirmation.confirmLabel}
           tone={confirmation.tone}
           onConfirm={handleConfirm}
-          onClose={() => setConfirmAction(null)}
+          onClose={() => {
+            setConfirmAction(null)
+            setPendingImport(null)
+          }}
         />
       )}
     </section>

@@ -2,6 +2,8 @@ import { useState } from 'react'
 import {
   ArrowDownRight,
   ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
   Pencil,
   Plus,
   ReceiptText,
@@ -12,30 +14,39 @@ import {
 import TransactionModal from '../components/transactions/TransactionModal'
 import ConfirmDialog from '../components/ui/ConfirmDialog'
 import { categories } from '../data/categories'
-import { currentMonth, formatDate } from '../utils/date'
+import { formatDate, formatMonthLabel } from '../utils/date'
 import { formatCurrency } from '../utils/finance'
+
+const PAGE_SIZE = 10
 
 const fieldClass =
   'mt-1 w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-sm text-foreground shadow-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20'
 
-const initialFilters = {
-  search: '',
-  type: 'all',
-  category: 'all',
-  month: currentMonth,
+function createInitialFilters() {
+  return {
+    search: '',
+    type: 'all',
+    category: 'all',
+    month: '',
+  }
 }
 
 function Transactions({ transactions, onAdd, onUpdate, onDelete }) {
   const [modalOpen, setModalOpen] = useState(false)
   const [editingTransaction, setEditingTransaction] = useState(null)
   const [deletingTransaction, setDeletingTransaction] = useState(null)
-  const [filters, setFilters] = useState(initialFilters)
+  const [filters, setFilters] = useState(createInitialFilters)
+  const [page, setPage] = useState(1)
 
   const updateFilter = (key, value) => {
     setFilters((current) => ({ ...current, [key]: value }))
+    setPage(1)
   }
 
-  const resetFilters = () => setFilters(initialFilters)
+  const resetFilters = () => {
+    setFilters(createInitialFilters())
+    setPage(1)
+  }
 
   const normalizedSearch = filters.search.trim().toLowerCase()
   const filteredTransactions = transactions.filter((transaction) => {
@@ -72,7 +83,25 @@ function Transactions({ transactions, onAdd, onUpdate, onDelete }) {
     filters.search !== '' ||
     filters.type !== 'all' ||
     filters.category !== 'all' ||
-    filters.month !== currentMonth
+    filters.month !== ''
+
+  const monthOptions = [
+    ...new Set(transactions.map((item) => item.date.slice(0, 7))),
+  ]
+    .filter(Boolean)
+    .sort()
+    .reverse()
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(sortedTransactions.length / PAGE_SIZE),
+  )
+  const currentPage = Math.min(page, totalPages)
+  const startIndex = (currentPage - 1) * PAGE_SIZE
+  const paginatedTransactions = sortedTransactions.slice(
+    startIndex,
+    startIndex + PAGE_SIZE,
+  )
 
   const openNewTransaction = () => {
     setEditingTransaction(null)
@@ -104,7 +133,14 @@ function Transactions({ transactions, onAdd, onUpdate, onDelete }) {
   }
 
   const confirmDelete = () => {
-    if (deletingTransaction) onDelete(deletingTransaction.id)
+    if (deletingTransaction) {
+      onDelete(deletingTransaction.id)
+
+      const remaining = Math.max(0, sortedTransactions.length - 1)
+      const lastPage = Math.max(1, Math.ceil(remaining / PAGE_SIZE))
+      setPage((current) => Math.min(current, lastPage))
+    }
+
     setDeletingTransaction(null)
   }
 
@@ -207,13 +243,19 @@ function Transactions({ transactions, onAdd, onUpdate, onDelete }) {
               >
                 Mês
               </label>
-              <input
+              <select
                 id="filter-month"
-                type="month"
                 value={filters.month}
                 onChange={(event) => updateFilter('month', event.target.value)}
                 className={fieldClass}
-              />
+              >
+                <option value="">Todos os meses</option>
+                {monthOptions.map((month) => (
+                  <option key={month} value={month}>
+                    {formatMonthLabel(month)}
+                  </option>
+                ))}
+              </select>
             </div>
           </div>
 
@@ -281,104 +323,146 @@ function Transactions({ transactions, onAdd, onUpdate, onDelete }) {
         )}
 
         {sortedTransactions.length > 0 && (
-          <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-border text-sm">
-              <thead className="bg-surface-muted text-left text-xs font-semibold tracking-wide text-muted uppercase">
-                <tr>
-                  <th scope="col" className="px-5 py-3">
-                    Descrição
-                  </th>
-                  <th scope="col" className="hidden px-5 py-3 sm:table-cell">
-                    Categoria
-                  </th>
-                  <th scope="col" className="hidden px-5 py-3 sm:table-cell">
-                    Data
-                  </th>
-                  <th scope="col" className="px-5 py-3 text-right">
-                    Valor
-                  </th>
-                  <th scope="col" className="px-5 py-3 text-right">
-                    Ações
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {sortedTransactions.map((transaction) => {
-                  const isIncome = transaction.type === 'income'
+          <>
+            <div className="overflow-x-auto">
+              <table className="min-w-full divide-y divide-border text-sm">
+                <thead className="bg-surface-muted text-left text-xs font-semibold tracking-wide text-muted uppercase">
+                  <tr>
+                    <th scope="col" className="px-5 py-3">
+                      Descrição
+                    </th>
+                    <th scope="col" className="hidden px-5 py-3 sm:table-cell">
+                      Categoria
+                    </th>
+                    <th scope="col" className="hidden px-5 py-3 sm:table-cell">
+                      Data
+                    </th>
+                    <th scope="col" className="px-5 py-3 text-right">
+                      Valor
+                    </th>
+                    <th scope="col" className="px-5 py-3 text-right">
+                      Ações
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border">
+                  {paginatedTransactions.map((transaction) => {
+                    const isIncome = transaction.type === 'income'
 
-                  return (
-                    <tr
-                      key={transaction.id}
-                      className="transition hover:bg-surface-muted/70"
-                    >
-                      <td className="px-5 py-4">
-                        <div className="flex items-center gap-3">
-                          <span
-                            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
-                              isIncome
-                                ? 'bg-positive-surface text-positive'
-                                : 'bg-negative-surface text-negative'
-                            }`}
-                          >
-                            {isIncome ? (
-                              <ArrowUpRight size={16} />
-                            ) : (
-                              <ArrowDownRight size={16} />
-                            )}
-                          </span>
-                          <div className="min-w-0">
-                            <p className="font-medium text-foreground">
-                              {transaction.description}
-                            </p>
-                            <p className="mt-0.5 text-xs text-muted sm:hidden">
-                              {transaction.category} ·{' '}
-                              {formatDate(transaction.date)}
-                            </p>
-                          </div>
-                        </div>
-                      </td>
-                      <td className="hidden px-5 py-4 sm:table-cell">
-                        <span className="inline-flex rounded-full bg-surface-muted px-2.5 py-1 text-xs font-medium text-muted-foreground">
-                          {transaction.category}
-                        </span>
-                      </td>
-                      <td className="hidden px-5 py-4 whitespace-nowrap text-muted-foreground sm:table-cell">
-                        {formatDate(transaction.date)}
-                      </td>
-                      <td
-                        className={`px-5 py-4 text-right font-semibold whitespace-nowrap ${
-                          isIncome ? 'text-positive' : 'text-negative'
-                        }`}
+                    return (
+                      <tr
+                        key={transaction.id}
+                        className="transition hover:bg-surface-muted/70"
                       >
-                        {isIncome ? '+' : '-'}{' '}
-                        {formatCurrency(transaction.amount)}
-                      </td>
-                      <td className="px-5 py-4">
-                        <div className="flex justify-end gap-1">
-                          <button
-                            type="button"
-                            onClick={() => openEditTransaction(transaction)}
-                            className="rounded-lg p-2 text-muted transition hover:bg-surface-muted hover:text-foreground"
-                            aria-label={`Editar ${transaction.description}`}
-                          >
-                            <Pencil size={16} />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handleDelete(transaction)}
-                            className="rounded-lg p-2 text-muted transition hover:bg-negative-surface hover:text-negative"
-                            aria-label={`Excluir ${transaction.description}`}
-                          >
-                            <Trash2 size={16} />
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  )
-                })}
-              </tbody>
-            </table>
-          </div>
+                        <td className="px-5 py-4">
+                          <div className="flex items-center gap-3">
+                            <span
+                              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
+                                isIncome
+                                  ? 'bg-positive-surface text-positive'
+                                  : 'bg-negative-surface text-negative'
+                              }`}
+                            >
+                              {isIncome ? (
+                                <ArrowUpRight size={16} />
+                              ) : (
+                                <ArrowDownRight size={16} />
+                              )}
+                            </span>
+                            <div className="min-w-0">
+                              <p className="font-medium text-foreground">
+                                {transaction.description}
+                              </p>
+                              <p className="mt-0.5 text-xs text-muted sm:hidden">
+                                {transaction.category} ·{' '}
+                                {formatDate(transaction.date)}
+                              </p>
+                            </div>
+                          </div>
+                        </td>
+                        <td className="hidden px-5 py-4 sm:table-cell">
+                          <span className="inline-flex rounded-full bg-surface-muted px-2.5 py-1 text-xs font-medium text-muted-foreground">
+                            {transaction.category}
+                          </span>
+                        </td>
+                        <td className="hidden px-5 py-4 whitespace-nowrap text-muted-foreground sm:table-cell">
+                          {formatDate(transaction.date)}
+                        </td>
+                        <td
+                          className={`px-5 py-4 text-right font-semibold whitespace-nowrap ${
+                            isIncome ? 'text-positive' : 'text-negative'
+                          }`}
+                        >
+                          {isIncome ? '+' : '-'}{' '}
+                          {formatCurrency(transaction.amount)}
+                        </td>
+                        <td className="px-5 py-4">
+                          <div className="flex justify-end gap-1">
+                            <button
+                              type="button"
+                              onClick={() => openEditTransaction(transaction)}
+                              className="rounded-lg p-2 text-muted transition hover:bg-surface-muted hover:text-foreground"
+                              aria-label={`Editar ${transaction.description}`}
+                            >
+                              <Pencil size={16} />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDelete(transaction)}
+                              className="rounded-lg p-2 text-muted transition hover:bg-negative-surface hover:text-negative"
+                              aria-label={`Excluir ${transaction.description}`}
+                            >
+                              <Trash2 size={16} />
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+            </div>
+
+            {totalPages > 1 && (
+              <div className="flex flex-col gap-3 border-t border-border px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-xs text-muted">
+                  Mostrando {startIndex + 1}–
+                  {Math.min(startIndex + PAGE_SIZE, sortedTransactions.length)}{' '}
+                  de {sortedTransactions.length} transações
+                </p>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setPage((current) => Math.max(1, current - 1))
+                    }
+                    disabled={currentPage === 1}
+                    className="inline-flex items-center gap-1 rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-foreground transition hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    <ChevronLeft size={14} />
+                    Anterior
+                  </button>
+
+                  <span className="text-xs font-medium text-muted-foreground">
+                    Página {currentPage} de {totalPages}
+                  </span>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setPage((current) => Math.min(totalPages, current + 1))
+                    }
+                    disabled={currentPage === totalPages}
+                    className="inline-flex items-center gap-1 rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-foreground transition hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    Próxima
+                    <ChevronRight size={14} />
+                  </button>
+                </div>
+              </div>
+            )}
+          </>
         )}
       </div>
 

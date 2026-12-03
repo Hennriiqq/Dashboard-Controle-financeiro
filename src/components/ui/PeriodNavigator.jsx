@@ -1,7 +1,7 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 
 const buttonClass =
-  'flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition hover:bg-brand-600 hover:text-white hover:shadow-[0_0_18px_-2px_rgba(146,71,255,0.8)] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface'
+  'flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-muted-foreground transition hover:bg-brand-600 hover:text-white hover:shadow-[0_0_18px_-2px_rgba(146,71,255,0.8)] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface'
 
 function PeriodNavigator({
   label,
@@ -11,7 +11,7 @@ function PeriodNavigator({
   nextLabel,
 }) {
   return (
-    <div className="inline-flex items-center gap-6 rounded-full border border-border bg-surface p-1 m-5 shadow-sm">
+    <div className="flex w-full items-center justify-between gap-2 rounded-full border border-border bg-surface p-1 shadow-sm sm:w-auto sm:gap-4">
       <button
         type="button"
         onClick={onPrevious}
@@ -22,7 +22,7 @@ function PeriodNavigator({
       </button>
 
       <span
-        className="min-w-40 px-2 text-center text-sm font-semibold text-foreground"
+        className="min-w-0 flex-1 truncate px-1 text-center text-sm font-semibold text-foreground sm:min-w-40 sm:flex-none sm:px-2"
         aria-live="polite"
       >
         {label}

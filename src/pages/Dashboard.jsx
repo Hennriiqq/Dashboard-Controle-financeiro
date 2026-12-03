@@ -12,7 +12,6 @@ import SummaryCard from '../components/dashboard/SummaryCard'
 import TransactionModal from '../components/transactions/TransactionModal'
 import PeriodNavigator from '../components/ui/PeriodNavigator'
 import {
-  currentMonth,
   formatMonthLabel,
   getMonthKeysEndingAt,
   shiftMonthKey,
@@ -27,11 +26,11 @@ import {
 
 const CHART_MONTHS = 6
 
-const IncomeExpenseChart = lazy(() =>
-  import('../components/dashboard/IncomeExpenseChart'),
+const IncomeExpenseChart = lazy(
+  () => import('../components/dashboard/IncomeExpenseChart'),
 )
-const ExpensesByCategoryChart = lazy(() =>
-  import('../components/dashboard/ExpensesByCategoryChart'),
+const ExpensesByCategoryChart = lazy(
+  () => import('../components/dashboard/ExpensesByCategoryChart'),
 )
 
 function ChartSkeleton() {
@@ -59,10 +58,15 @@ function CardAction({ label, text, tone, onClick, icon: Icon }) {
   )
 }
 
-function Dashboard({ transactions, onAddTransaction, onUpdateTransaction }) {
+function Dashboard({
+  transactions,
+  selectedMonth,
+  onMonthChange,
+  onAddTransaction,
+  onUpdateTransaction,
+}) {
   const [managingType, setManagingType] = useState(null)
   const [addingType, setAddingType] = useState(null)
-  const [selectedMonth, setSelectedMonth] = useState(currentMonth)
 
   const monthlyTransactions = filterTransactionsByMonth(
     transactions,
@@ -159,16 +163,16 @@ function Dashboard({ transactions, onAddTransaction, onUpdateTransaction }) {
       </div>
 
       <div>
-        <h3 className="text-sm font-semibold text-foreground">Análises</h3> 
-             <PeriodNavigator
-          label={formatMonthLabel(selectedMonth)}
-          onPrevious={() =>
-            setSelectedMonth((month) => shiftMonthKey(month, -1))
-          }
-          onNext={() => setSelectedMonth((month) => shiftMonthKey(month, 1))}
-          previousLabel="Mês anterior"
-          nextLabel="Próximo mês"
-        />
+        <div className="mb-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <h3 className="text-sm font-semibold text-foreground">Análises</h3>
+          <PeriodNavigator
+            label={formatMonthLabel(selectedMonth)}
+            onPrevious={() => onMonthChange(shiftMonthKey(selectedMonth, -1))}
+            onNext={() => onMonthChange(shiftMonthKey(selectedMonth, 1))}
+            previousLabel="Mês anterior"
+            nextLabel="Próximo mês"
+          />
+        </div>
 
         <div className="grid gap-4 xl:grid-cols-2">
           <ChartCard
@@ -197,10 +201,9 @@ function Dashboard({ transactions, onAddTransaction, onUpdateTransaction }) {
       {managingType && (
         <ManageTransactionsModal
           type={managingType}
+          monthLabel={formatMonthLabel(selectedMonth)}
           transactions={
-            managingType === 'income'
-              ? incomeTransactions
-              : expenseTransactions
+            managingType === 'income' ? incomeTransactions : expenseTransactions
           }
           onUpdate={onUpdateTransaction}
           onClose={() => setManagingType(null)}

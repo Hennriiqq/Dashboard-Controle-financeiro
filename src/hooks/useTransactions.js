@@ -1,14 +1,17 @@
 import { useEffect, useState } from 'react'
+import { normalizeTransactions } from '../utils/transactions'
 
 const STORAGE_KEY = 'dashboard-controle-financeiro:transactions:v2'
+const LEGACY_STORAGE_KEY = 'dashboard-controle-financeiro:transactions:v1'
 
 function loadTransactions() {
   try {
+    window.localStorage.removeItem(LEGACY_STORAGE_KEY)
+
     const stored = window.localStorage.getItem(STORAGE_KEY)
     if (!stored) return []
 
-    const parsed = JSON.parse(stored)
-    return Array.isArray(parsed) ? parsed : []
+    return normalizeTransactions(JSON.parse(stored))
   } catch {
     return []
   }

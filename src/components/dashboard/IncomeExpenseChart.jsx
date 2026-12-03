@@ -39,6 +39,13 @@ function CurrencyTooltip({ active, payload, label }) {
 }
 
 function IncomeExpenseChart({ data }) {
+  const summary = data
+    .map(
+      (item) =>
+        `${item.month}: receitas ${formatCurrency(item.receitas)} e despesas ${formatCurrency(item.despesas)}`,
+    )
+    .join('; ')
+
   return (
     <div>
       <div className="mb-4 flex items-center gap-4 text-xs font-medium text-muted">
@@ -52,7 +59,11 @@ function IncomeExpenseChart({ data }) {
         </span>
       </div>
 
-      <div className="h-64 w-full">
+      <div
+        className="h-64 w-full"
+        role="img"
+        aria-label={`Gráfico de barras com receitas e despesas por mês. ${summary}`}
+      >
         <ResponsiveContainer width="100%" height="100%">
           <BarChart
             data={data}

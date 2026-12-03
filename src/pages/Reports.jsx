@@ -5,10 +5,10 @@ import PeriodNavigator from '../components/ui/PeriodNavigator'
 import { getYearMonthKeys } from '../utils/date'
 import { formatCurrency, getMonthlyTotals } from '../utils/finance'
 
-const currentYear = new Date().getFullYear()
-
 function Reports({ transactions }) {
-  const [selectedYear, setSelectedYear] = useState(currentYear)
+  const [selectedYear, setSelectedYear] = useState(() =>
+    new Date().getFullYear(),
+  )
   const months = getYearMonthKeys(selectedYear)
   const monthlyData = getMonthlyTotals(transactions, months)
 

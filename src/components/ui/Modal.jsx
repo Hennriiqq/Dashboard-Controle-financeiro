@@ -4,6 +4,19 @@ import { X } from 'lucide-react'
 function Modal({ title, description, onClose, children }) {
   const titleId = useId()
   const dialogRef = useRef(null)
+  const previouslyFocusedRef = useRef(null)
+
+  useEffect(() => {
+    previouslyFocusedRef.current = document.activeElement
+
+    return () => {
+      const target = previouslyFocusedRef.current
+
+      if (target instanceof HTMLElement && document.contains(target)) {
+        target.focus()
+      }
+    }
+  }, [])
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow
@@ -66,10 +79,7 @@ function Modal({ title, description, onClose, children }) {
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h2
-              id={titleId}
-              className="text-lg font-semibold text-foreground"
-            >
+            <h2 id={titleId} className="text-lg font-semibold text-foreground">
               {title}
             </h2>
             {description && (
