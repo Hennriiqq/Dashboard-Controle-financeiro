@@ -8,16 +8,16 @@ import {
 import { formatCurrency } from '../../utils/finance'
 
 const colors = [
-  '#059669',
-  '#0ea5e9',
-  '#f59e0b',
+  '#a855f7',
+  '#2de2c5',
+  '#f9a8d4',
+  '#c084fc',
+  '#22d3ee',
+  '#f472b6',
   '#8b5cf6',
-  '#ec4899',
-  '#14b8a6',
-  '#f97316',
-  '#64748b',
-  '#84cc16',
-  '#6366f1',
+  '#5eead4',
+  '#e879f9',
+  '#67e8f9',
 ]
 
 function CategoryTooltip({ active, payload }) {

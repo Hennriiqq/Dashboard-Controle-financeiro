@@ -1,10 +1,4 @@
-import { CalendarDays, Menu, Moon, Sun } from 'lucide-react'
-
-const monthLabel = new Intl.DateTimeFormat('pt-BR', {
-  month: 'long',
-  year: 'numeric',
-}).format(new Date())
-const period = monthLabel.charAt(0).toUpperCase() + monthLabel.slice(1)
+import { Menu, Moon, Sun } from 'lucide-react'
 
 function Header({ title, onOpenSidebar, theme, onToggleTheme }) {
   return (
@@ -23,11 +17,6 @@ function Header({ title, onOpenSidebar, theme, onToggleTheme }) {
       </h1>
 
       <div className="ml-auto flex items-center gap-3">
-        <span className="hidden items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-medium text-muted-foreground sm:flex">
-          <CalendarDays size={14} className="text-muted" />
-          {period}
-        </span>
-
         <button
           type="button"
           onClick={onToggleTheme}

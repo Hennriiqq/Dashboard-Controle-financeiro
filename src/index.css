@@ -5,49 +5,49 @@
 :root {
   color-scheme: light;
 
-  --background: #f8fafc;
+  --background: #ebe0fd;
   --surface: #ffffff;
-  --surface-muted: #f1f5f9;
-  --border: #e2e8f0;
-  --foreground: #0f172a;
-  --muted: #64748b;
-  --muted-foreground: #475569;
-  --positive: #059669;
-  --positive-surface: #ecfdf5;
-  --negative: #e11d48;
-  --negative-surface: #fff1f2;
+  --surface-muted: #f1ebff;
+  --border: #e3d9f7;
+  --foreground: #1b1033;
+  --muted: #7c6b9e;
+  --muted-foreground: #5b4a7e;
+  --positive: #0d9488;
+  --positive-surface: #e6fffa;
+  --negative: #db2777;
+  --negative-surface: #fdf2f8;
 }
 
 .dark {
   color-scheme: dark;
 
-  --background: #020617;
-  --surface: #0f172a;
-  --surface-muted: #1e293b;
-  --border: #334155;
-  --foreground: #f1f5f9;
-  --muted: #94a3b8;
-  --muted-foreground: #cbd5e1;
-  --positive: #34d399;
-  --positive-surface: rgba(52, 211, 153, 0.12);
-  --negative: #fb7185;
-  --negative-surface: rgba(251, 113, 133, 0.12);
+  --background: #0a0616;
+  --surface: #140b28;
+  --surface-muted: #1f123c;
+  --border: #35205e;
+  --foreground: #f5f0ff;
+  --muted: #b7a6e0;
+  --muted-foreground: #d6c9f5; 
+  --positive: #2de2c5;
+  --positive-surface: rgba(45, 226, 197, 0.14);
+  --negative: #f3578b;
+  --negative-surface: rgba(249, 168, 212, 0.14);
 }
 
 @theme {
   --font-sans: ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
 
-  --color-brand-50: #ecfdf5;
-  --color-brand-100: #d1fae5;
-  --color-brand-200: #a7f3d0;
-  --color-brand-300: #6ee7b7;
-  --color-brand-400: #34d399;
-  --color-brand-500: #10b981;
-  --color-brand-600: #059669;
-  --color-brand-700: #047857;
-  --color-brand-800: #065f46;
-  --color-brand-900: #064e3b;
-  --color-brand-950: #022c22;
+  --color-brand-50: #f5f0ff;
+  --color-brand-100: #ece2ff;
+  --color-brand-200: #d9c2ff;
+  --color-brand-300: #c29bff;
+  --color-brand-400: #a96fff;
+  --color-brand-500: #9247ff;
+  --color-brand-600: #7c3aed;
+  --color-brand-700: #6d28d9;
+  --color-brand-800: #5b21b6;
+  --color-brand-900: #4c1d95;
+  --color-brand-950: #2e1065;
 }
 
 @theme inline {
@@ -75,4 +75,24 @@ body {
   transition:
     background-color 200ms ease,
     color 200ms ease;
+}
+
+.dark body {
+  background-image:
+    radial-gradient(
+      circle at 12% 0%,
+      rgba(168, 85, 247, 0.18),
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 88% 8%,
+      rgba(45, 226, 197, 0.12),
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at 50% 100%,
+      rgba(249, 168, 212, 0.1),
+      transparent 45%
+    );
+  background-attachment: fixed;
 }

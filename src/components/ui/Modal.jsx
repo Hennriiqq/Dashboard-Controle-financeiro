@@ -52,7 +52,7 @@ function Modal({ title, description, onClose, children }) {
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center p-4 sm:items-center">
       <div
-        className="absolute inset-0 bg-slate-900/50 backdrop-blur-sm"
+        className="absolute inset-0 bg-brand-950/70 backdrop-blur-sm"
         onClick={onClose}
         aria-hidden="true"
       />

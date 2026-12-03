@@ -91,16 +91,6 @@ function Dashboard({ transactions, onAddTransaction, onUpdateTransaction }) {
             Aqui está uma visão geral da sua vida financeira.
           </p>
         </div>
-
-        <PeriodNavigator
-          label={formatMonthLabel(selectedMonth)}
-          onPrevious={() =>
-            setSelectedMonth((month) => shiftMonthKey(month, -1))
-          }
-          onNext={() => setSelectedMonth((month) => shiftMonthKey(month, 1))}
-          previousLabel="Mês anterior"
-          nextLabel="Próximo mês"
-        />
       </div>
 
       <div>
@@ -169,7 +159,17 @@ function Dashboard({ transactions, onAddTransaction, onUpdateTransaction }) {
       </div>
 
       <div>
-        <h3 className="mb-3 text-sm font-semibold text-foreground">Análises</h3>
+        <h3 className="text-sm font-semibold text-foreground">Análises</h3> 
+             <PeriodNavigator
+          label={formatMonthLabel(selectedMonth)}
+          onPrevious={() =>
+            setSelectedMonth((month) => shiftMonthKey(month, -1))
+          }
+          onNext={() => setSelectedMonth((month) => shiftMonthKey(month, 1))}
+          previousLabel="Mês anterior"
+          nextLabel="Próximo mês"
+        />
+
         <div className="grid gap-4 xl:grid-cols-2">
           <ChartCard
             title="Últimos meses"
