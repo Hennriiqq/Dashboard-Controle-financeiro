@@ -1,17 +1,47 @@
-Controle Financeiro
+<div align="center">
+
+  Controle Financeiro
 
 Dashboard para controle financeiro pessoal: acompanhe receitas, despesas e saldo em um só lugar, com visual escuro e tons de roxo.
 
 🔗 Demo: dashboard-controle-financeiro-three.vercel.app
 
-<img width="1919" height="951" alt="Controle Financeiro 1" src="https://github.com/user-attachments/assets/08c35859-8f96-4552-9f7b-a7ce0227d44a" />
-<img width="1919" height="944" alt="Controle FInanceiro 2" src="https://github.com/user-attachments/assets/7b15f435-7454-499d-9284-b1ca72a39b31" />
-<img width="1918" height="945" alt="Controle FInanceiro 3" src="https://github.com/user-attachments/assets/9a8d4a75-ab34-4aed-b0c9-b205e3a8ee96" />
-<img width="1918" height="937" alt="Controle Financeiro 4" src="https://github.com/user-attachments/assets/8e126535-9129-4d92-9592-357827464e22" />
-<img width="1919" height="943" alt="Controle Financeiro 5" src="https://github.com/user-attachments/assets/1e1b312f-1f35-4789-aff8-62e133631a47" />
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
+![Deploy](https://img.shields.io/badge/deploy-Vercel-000000?logo=vercel&logoColor=white)
+</div>
 
+## Fotos do projeto
 
-Sobre o projeto
+<table align="center">
+  <tr>
+    <td align="center"><b>VISÃO GERAL</b></td>
+    <td align="center"><b>TRANSAÇÕES</b></td>
+    <td align="center"><b> CATEGORIAS</b></td>
+  </tr>
+  <tr>
+    <td><img width="1919" height="951" alt="Controle Financeiro 1" src="https://github.com/user-attachments/assets/08c35859-8f96-4552-9f7b-a7ce0227d44a" />
+</td>
+    <td><img width="1919" height="944" alt="Controle FInanceiro 2" src="https://github.com/user-attachments/assets/7b15f435-7454-499d-9284-b1ca72a39b31" />
+</td>
+    <td><img width="1918" height="945" alt="Controle FInanceiro 3" src="https://github.com/user-attachments/assets/9a8d4a75-ab34-4aed-b0c9-b205e3a8ee96" />
+</td>
+  </tr>
+</table>
+
+<table align="center">
+  <tr>
+    <td align="center"><b>RELÁTORIOS</b></td>
+    <td align="center"><b>CONFIGURAÇÕES</b></td>
+  </tr>
+  <tr>
+    <td><img width="1918" height="937" alt="Controle Financeiro 4" src="https://github.com/user-attachments/assets/8e126535-9129-4d92-9592-357827464e22" />
+</td>
+    <td><img width="1919" height="943" alt="Controle Financeiro 5" src="https://github.com/user-attachments/assets/1e1b312f-1f35-4789-aff8-62e133631a47" />
+</td>
+</table>
+    
+## Sobre o projeto
 
 Este projeto nasceu da vontade de organizar minhas próprias finanças e, ao mesmo tempo, praticar desenvolvimento front-end com React. A aplicação roda 100% no navegador, sem backend: os dados ficam salvos no localStorage, então nada sai do seu dispositivo.
 
