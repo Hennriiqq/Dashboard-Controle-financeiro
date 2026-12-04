@@ -30,18 +30,6 @@ Dashboard pessoal para acompanhar receitas, despesas, saldo e categorias, com vi
 - [Prettier](https://prettier.io/)
 - [Vitest](https://vitest.dev/)
 
-## Scripts
-
-```bash
-npm install      # instala as dependências
-npm run dev      # inicia o servidor de desenvolvimento
-npm run build    # gera o build de produção
-npm run preview  # pré-visualiza o build
-npm run lint     # roda o linter
-npm run format   # formata o código com Prettier
-npm run format:check # verifica se o código está formatado
-npm test         # roda os testes unitários
-```
 
 ## Estrutura
 
